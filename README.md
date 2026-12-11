@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/brand/wordmark-dark.svg">
-  <img alt="crypto-quant-insights" src="docs/images/brand/wordmark-light.svg" height="52">
+  <img alt="crypto-quant-insights" src="docs/images/brand/wordmark-light.svg" width="353" height="52">
 </picture>
 
 # crypto-quant-insights
@@ -12,9 +12,8 @@
 Methodology and validation write-ups from [quantbox](https://github.com/younghwan91/quantbox) — not a track record, and not investment advice.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-younghwan--chae-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/younghwan-chae/)
 
-[14 lessons](#the-14-lessons) · [Quick Start](#quick-start) · [Key Findings](#key-findings) · [Posts](#posts) · [Caveats](#caveats) · [한국어](README.ko.md)
+[14 lessons](#the-14-lessons) · [Quick start](#quick-start) · [Posts](#posts) · [Caveats](#caveats) · [한국어](README.ko.md)
 
 </div>
 
@@ -39,7 +38,7 @@ Methodology and validation write-ups from [quantbox](https://github.com/younghwa
 - **13** · Kelly said 154x; we run 30x because Kelly is per-trade, not per-portfolio → [#013](insights/post_013/post_013_kelly_leverage.md)
 - **14** · Backtest +$125, live -$33: intrabar vs bar-close trail fills, same signal → [#014](insights/post_014/post_014_mfe_exit_gap.md)
 
-## Quick Start
+## Quick start
 
 Redraw any chart locally from the published numbers using only `matplotlib` and `numpy`:
 
@@ -51,12 +50,6 @@ uv run --with matplotlib --with numpy python insights/post_011/post_011_is_oos_d
 
 Each `insights/post_XXX/` folder contains the `.md` write-up, `.png` chart, `.txt` LinkedIn summary, and `.py` reproduction script.
 
-## Key Findings
-
-- **Kelly said 154x; we run 30x:** Per-trade Kelly ignores that ten open slots at half-Kelly would put 770% of equity at risk. → [#013](insights/post_013/post_013_kelly_leverage.md)
-- **IS profit factor 2.16, OOS 1.38:** Seven variants optimized on 2020–22 and frozen for 2023–25 all dropped 36–55%, and none passed the 0.85 OOS/IS bar. → [#011](insights/post_011/post_011_is_oos_divergence.md)
-- **Backtest said +$125, live delivered −$33:** Same signal, same bar — intrabar trail fills vs bar-close execution is a modeling assumption, not slippage. → [#014](insights/post_014/post_014_mfe_exit_gap.md)
-
 ## Posts
 
 <picture>
@@ -65,7 +58,6 @@ Each `insights/post_XXX/` folder contains the `.md` write-up, `.png` chart, `.tx
 </picture>
 
 <p align="center"><sub>Six charts from the 14 validation posts: crash stress tests, win rate vs R:R, IS/OOS divergence, Kelly leverage, Monte Carlo drawdowns, and exit execution gaps.</sub></p>
-
 
 | | Post | Finding |
 |---|---|---|
@@ -97,7 +89,7 @@ Each `insights/post_XXX/` folder contains the `.md` write-up, `.png` chart, `.tx
 - [kiwoom-client](https://github.com/younghwan91/kiwoom-client): Python client for the Kiwoom Securities API (Korean equities).
 - [fin-checkup](https://github.com/younghwan91/fin-checkup): financial-ratio traffic lights for Korean listed companies from DART filings.
 
-## Community & Author
+## Community & author
 
 - **Questions & discussion:** [GitHub Issues](https://github.com/younghwan91/crypto-quant-insights/issues)
 - **Author:** Younghwan Chae · [GitHub @younghwan91](https://github.com/younghwan91) · [LinkedIn](https://www.linkedin.com/in/younghwan-chae/)
