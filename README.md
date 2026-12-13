@@ -80,6 +80,7 @@ Each `insights/post_XXX/` folder contains the `.md` write-up, `.png` chart, `.tx
 
 - **Not a live track record:** These write-ups document validation experiments on historical and paper/live-comparison data, not audited fund performance.
 - **Not investment advice:** Nothing here claims that any parameter set or signal will continue working in future market regimes.
+- **Archived record:** The experiments are finished and no new runs are planned; questions are answered from the posts and data already here.
 - **System code lives elsewhere:** The underlying engine is [quantbox](https://github.com/younghwan91/quantbox); this repository holds the findings and chart scripts.
 
 ## More from the same author
