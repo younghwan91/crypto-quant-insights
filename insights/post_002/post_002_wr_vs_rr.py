@@ -149,7 +149,7 @@ ax3.annotate('High R:R:\n19-22pp safety margin',
 fig.text(0.5, 0.955, 'Win Rate 70% vs R:R 2:1 — Which Strategy Actually Survives?',
          ha='center', fontsize=15, fontweight='bold', color=TEXT_MAIN)
 fig.text(0.5, 0.905,
-         '50 USDT-M perpetuals  |  6yr live Binance data  |  0.04%/side fees  |  Bull / Chop / Bear regime',
+         '50 USDT-M perpetuals  |  6yr historical Binance data (backtest)  |  0.04%/side fees  |  Bull / Chop / Bear regime',
          ha='center', fontsize=9.5, color=TEXT_SUB)
 fig.text(0.5, 0.01,
          'High win-rate strategies are fragile by design: their edge disappears faster as conditions change. '

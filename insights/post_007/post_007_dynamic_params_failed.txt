@@ -1,3 +1,5 @@
+[CORRECTION (2026-12-14)] Annual return and Calmar here come from a backtest metric that compounds every trade on full equity regardless of open slots, so fewer trades mechanically means lower Calmar. The per-trade numbers stand; the "static won on Calmar" story does not.
+
 I Tried Dynamic Parameters. Static Won.
 
 The idea made intuitive sense: classify the market into low, mid, and high volatility regimes based on BTC realized volatility percentile, then use different entry thresholds and stop sizes in each regime. Markets are clearly different across regimes — why use the same parameters for all of them?
@@ -22,7 +24,7 @@ The complexity cost is also real: 3 regimes × 6 parameters = 18 variables to mo
 
 Static params held a Calmar of 5.8 across all six years without a losing year. That kind of consistency is harder to improve than it looks.
 
-224 variants (Low/Mid/High vol sweep) · 6yr live Binance data · 50 USDT-M perpetuals
+224 variants (Low/Mid/High vol sweep) · 6yr historical Binance data (backtest) · 50 USDT-M perpetuals
 
 #AlgoTrading #QuantFinance #CryptoTrading #Backtesting #MarketStructure
 
@@ -54,4 +56,4 @@ Calmar 비율: 5.8 → 3.1
 
 정적 파라미터는 손실 연도 없이 6년 전체 Calmar 5.8을 유지했다. 그런 일관성을 개선하기가 보기보다 어렵다.
 
-224개 변형(저/중/고 변동성 스윕) · 6년 실데이터 · 바이낸스 USDT-M 선물 50종목
+224개 변형(저/중/고 변동성 스윕) · 6년 과거 데이터 백테스트 · 바이낸스 USDT-M 선물 50종목

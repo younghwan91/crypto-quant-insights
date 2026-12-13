@@ -1,3 +1,5 @@
+[CORRECTION (2026-12-14)] The 14.7%, 31 bp, 4.1% / $123 and PF 1.41 aggregates are not in the source research (r65), and the return histogram is synthetic. What r65 measured: re-simulating the momentum sleeve (4,343 trades, 62% trail exits) with bar-close trail exits took PF from 1.975 to 1.025. The single-trade +$125 / −$33 example stands.
+
 The Backtest Said +$125. Live Trading Delivered -$33. Same Signal, Same Bar.
 
 This is not slippage. It's a structural gap between how backtests model exits and how live systems execute them.
@@ -18,7 +20,7 @@ The aggregate effect: the backtest's profit factor of 1.99 was modeled on intrab
 
 This isn't a bug in either system. It's a modeling assumption that's correct for the backtest's purpose and incorrect as a live trading prediction. Making the assumption explicit is the necessary step — not correcting one system, but labeling what each number represents.
 
-60 USDT-M perpetuals · 6yr live Binance data · 10,791 directional trades · Trail exit analysis · Intrabar vs. bar-close execution model
+60 USDT-M perpetuals · 6yr historical Binance data (backtest) · 10,791 directional trades · Trail exit analysis · Intrabar vs. bar-close execution model
 
 #AlgoTrading #QuantFinance #Backtesting #CryptoTrading #RiskManagement
 
@@ -46,4 +48,4 @@ This isn't a bug in either system. It's a modeling assumption that's correct for
 
 어느 시스템의 버그도 아니다. 백테스트 목적에는 맞고 라이브 예측으로는 틀린 모델링 가정이다. 가정을 명시하는 것이 필요한 단계다 — 한 시스템을 고치는 것이 아니라, 각 숫자가 무엇을 의미하는지 레이블을 붙이는 것.
 
-바이낸스 USDT-M 선물 60종목 · 6년 실데이터 · 방향성 거래 10,791건 · 트레일 청산 분석 · 봉 내 실행 vs 봉 클로즈 실행 모델
+바이낸스 USDT-M 선물 60종목 · 6년 과거 데이터 백테스트 · 방향성 거래 10,791건 · 트레일 청산 분석 · 봉 내 실행 vs 봉 클로즈 실행 모델

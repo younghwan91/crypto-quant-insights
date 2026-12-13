@@ -1,3 +1,5 @@
+[CORRECTION (2026-12-14)] The "same leverage, more positions" framing is wrong: each slot was sized at 100% of equity, so 5 slots meant up to 5x gross exposure. Returns also compound every trade on full equity. The MaxDD contrast is real in the backtest but is not an equal-leverage comparison.
+
 More Leverage or More Positions?
 
 Both approaches can target similar annual returns. Only one tends to survive the year.
@@ -24,7 +26,7 @@ The crossover isn't surprising in theory — portfolio diversification is well u
 
 In this data, they were. Concurrent trade PnL ρ = 0.051 across 10.8M bars. That's why the multi-position path held up.
 
-50 USDT-M perpetuals · 6yr live Binance data · 8 configurations · leverage 1–5× vs slots 1–5
+50 USDT-M perpetuals · 6yr historical Binance data (backtest) · 8 configurations · leverage 1–5× vs slots 1–5
 
 #AlgoTrading #QuantFinance #CryptoTrading #RiskManagement #SystematicTrading
 
@@ -54,4 +56,4 @@ In this data, they were. Concurrent trade PnL ρ = 0.051 across 10.8M bars. That
 
 물론 이게 통하려면 신호들이 실제로 독립적이어야 한다. 시장이 무너질 때는 상관관계가 급등하는 경우가 많으니까. 이 데이터에서는 10.8M 바 기준 ρ=0.051이었다. 그래서 멀티 슬롯이 버텼다.
 
-바이낸스 USDT-M 선물 50종목 · 6년 실데이터 · 레버리지 1~5배 vs 슬롯 1~5개 비교
+바이낸스 USDT-M 선물 50종목 · 6년 과거 데이터 백테스트 · 레버리지 1~5배 vs 슬롯 1~5개 비교

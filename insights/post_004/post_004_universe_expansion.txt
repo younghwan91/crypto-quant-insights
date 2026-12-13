@@ -1,3 +1,5 @@
+[RETRACTED (2026-12-14)] the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28). The 40- and 50-symbol rows are also not in the source research. The analysis was never repeated after the fix.
+
 Adding 30 Symbols Doubled the Return. Drawdown Moved 0.3pp.
 
 The assumption that "more symbols = more risk" isn't the whole picture. The relevant variable is the filter selectivity applied to those symbols — not the universe size itself.
@@ -12,7 +14,7 @@ The correlation structure also helps. During the 6-year window, the median pairw
 
 One important caveat: this result assumes the filter is strict enough that not every symbol passes in every period. A looser filter on a larger universe produces a different outcome — more positions, correlated, all at once.
 
-60 USDT-M perpetuals · 6yr live Binance data · 4 universe sizes · Same filter, constant parameters
+60 USDT-M perpetuals · 6yr historical Binance data (backtest) · 4 universe sizes · Same filter, constant parameters
 
 #AlgoTrading #QuantFinance #CryptoTrading #Backtesting #PortfolioConstruction
 
@@ -34,4 +36,4 @@ One important caveat: this result assumes the filter is strict enough that not e
 
 한 가지 전제: 이 결과는 필터가 충분히 엄격해서 모든 종목이 항상 통과하지 않을 때만 성립한다. 느슨한 필터에 넓은 유니버스를 합치면 얘기가 달라진다 — 많은 포지션이, 같은 조건에서, 동시에.
 
-바이낸스 USDT-M 선물 60종목 · 6년 실데이터 · 4가지 유니버스 크기 · 동일 필터 고정
+바이낸스 USDT-M 선물 60종목 · 6년 과거 데이터 백테스트 · 4가지 유니버스 크기 · 동일 필터 고정

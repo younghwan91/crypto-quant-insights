@@ -1,5 +1,8 @@
 # Quant Insight #001 — Why Your 3-Year Crypto Backtest is Lying to You
 
+> [!WARNING]
+> **Retracted (2026-12-14):** the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28). After the fix, the same signal on the same 6-year, 50-symbol data had PF 0.877 at zero cost, so the drawdown comparisons below are not meaningful. Separately, the 0.12 → 0.61 correlation and "#7 of 19" figures have no source in the research. See the [audit note](../../docs/audit-2026-12.md).
+
 **Chart:** `post_001_3yr_vs_6yr_crash_test.png`  
 **Research base:** r5 crash-era validation · commit `0690b0f` · 2026-02-20  
 **Data:** 6yr Binance USDT-M perpetuals · 50 symbols · 15m bars  
@@ -40,7 +43,7 @@ With only 2 simultaneous positions, during crash days when 50 coins dump in lock
 
 Most crypto backtests never see a real crash.
 
-I validated 19 strategy variants across 6 years of live Binance data — COVID, China ban, Luna, FTX all included.
+I validated 19 strategy variants across 6 years of historical Binance data (backtest) — COVID, China ban, Luna, FTX all included.
 
 The 3-year winner: 6.7% max drawdown. Clean equity curve. Deploy-ready by every metric.
 

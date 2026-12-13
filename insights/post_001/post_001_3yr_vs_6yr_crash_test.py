@@ -191,7 +191,7 @@ fig.text(0.5, 0.965,
          'Why Your 3-Year Crypto Backtest is Lying to You',
          ha='center', fontsize=16, fontweight='bold', color=TEXT_MAIN)
 fig.text(0.5, 0.925,
-         '19 strategy variants · 50 USDT-M perpetual futures · 6 years of live Binance data · All 4 major crash regimes',
+         '19 strategy variants · 50 USDT-M perpetual futures · 6 years of historical Binance data (backtest) · All 4 major crash regimes',
          ha='center', fontsize=10, color=TEXT_SUB)
 
 # ── Key Takeaway Box ─────────────────────────────────────────────────────────

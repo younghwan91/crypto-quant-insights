@@ -1,3 +1,5 @@
+[CORRECTION (2026-12-14)] Calmar and annual return here come from a backtest metric that compounds every trade on full equity regardless of how many slots are open, so Calmar rises with trade count by construction. "Calmar peaks at 10 slots" is an artifact of that metric, not a validated finding.
+
 The Slot Count Sweet Spot
 
 Running more simultaneous positions tends to feel like a straightforward way to generate more return. More setups, more compounding. But there's a point where adding slots starts to work against you on a risk-adjusted basis.
@@ -14,7 +16,7 @@ The aggression score (annual return × Calmar) captures this trade-off: it peake
 
 Whether the right slot count is exactly 10 depends on the strategy and time period. But the shape of the curve — fast gains early, plateau then degradation in risk-adjusted terms — tends to appear consistently. Worth mapping out for any multi-position system.
 
-132 variants · 1–15 slot sweep · 6yr live Binance data · USDT-M perpetuals
+132 variants · 1–15 slot sweep · 6yr historical Binance data (backtest) · USDT-M perpetuals
 
 #AlgoTrading #QuantFinance #CryptoTrading #RiskManagement #Backtesting
 
@@ -38,4 +40,4 @@ Calmar는 1슬롯(2.2)에서 10슬롯(5.8)까지 꾸준히 개선됐다. 그런�
 
 정확히 10슬롯이 맞는지는 전략과 기간에 따라 다르다. 하지만 이 곡선의 형태 — 초반의 빠른 개선, 이후 안정기, 그리고 위험 조정 기준에서의 역전 — 는 일관되게 나타나는 경향이 있다. 멀티 포지션 시스템이라면 한 번 그려볼 만하다.
 
-132개 변형 · 슬롯 1~15개 스윕 · 6년 실데이터 · 바이낸스 USDT-M 선물
+132개 변형 · 슬롯 1~15개 스윕 · 6년 과거 데이터 백테스트 · 바이낸스 USDT-M 선물

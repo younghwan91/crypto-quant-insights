@@ -1,5 +1,8 @@
 # Quant Insight #012 — 132 Configs Tested. Only 1 Was Profitable Every Single Year.
 
+> [!WARNING]
+> **Correction (2026-12-14):** The headline is wrong. The r39 filter was PF > 1.0, N > 1,000 and at most one losing year: 68 of 132 configs passed it, and several (including the top-ranked one) had no losing year, not just one. Some yearly values in the chart were hard-coded rather than taken from the source. Calmar here also uses the compounding metric described in post 005's correction. See the [audit note](../../docs/audit-2026-12.md).
+
 **Chart:** `post_012_yearly_consistency.png`  
 **Research base:** 132 parameter configurations · 6yr yearly screening  
 **Data:** 6yr Binance USDT-M · 60 symbols · 2020-2025 · zero-losing-year criterion
@@ -50,4 +53,4 @@ See `post_012_yearly_consistency.txt`
 
 ---
 
-*60 USDT-M perpetuals · 6yr live Binance data · 132 configurations · Zero-losing-year criterion · 2020-2025*
+*60 USDT-M perpetuals · 6yr historical Binance data (backtest) · 132 configurations · Zero-losing-year criterion · 2020-2025*

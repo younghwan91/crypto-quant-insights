@@ -135,7 +135,7 @@ fig.text(0.50, 0.88,
          ha='center', fontsize=10, color=TEXT_SUB)
 
 fig.text(0.50, 0.04,
-         '60 USDT-M perpetuals  ·  6yr live Binance data  ·  '
+         '60 USDT-M perpetuals  ·  6yr historical Binance data (backtest)  ·  '
          '132 configurations  ·  Zero-losing-year criterion  ·  2020–2025',
          ha='center', fontsize=9, color=TEXT_SUB, style='italic')
 
