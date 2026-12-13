@@ -76,9 +76,9 @@ for bar in bars_oos:
     ax1.text(bar.get_x() + bar.get_width()/2, h + 0.03, f'{h:.2f}',
              ha='center', va='bottom', fontsize=8, color=ORANGE, fontweight='bold')
 
-ax1.axhline(1.0, color=RED, ls='--', lw=1.2, alpha=0.7, zorder=2)
-ax1.text(len(labels) - 0.5, 1.04, 'Break-even (PF=1.0)',
-         color=RED, fontsize=8, ha='right')
+# Break-even goes in the legend: a text label on the line collides with the bars.
+ax1.axhline(1.0, color=RED, ls='--', lw=1.2, alpha=0.7, zorder=2,
+            label='Break-even (PF = 1.0)')
 ax1.set_xticks(x)
 ax1.set_xticklabels(labels, fontsize=9)
 ax1.set_ylabel('Profit Factor', fontsize=10)

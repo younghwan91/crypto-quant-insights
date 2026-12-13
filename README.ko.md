@@ -17,7 +17,7 @@
 
 </div>
 
-<p align="center"><a href="insights/post_011/post_011_is_oos_divergence.md"><img alt="IS 수익 팩터 2.16~3.51 대 OOS 1.38~1.58, 7개 변형" src="insights/post_011/post_011_is_oos_divergence.png" width="100%"></a></p>
+<p align="center"><a href="insights/post_011/post_011_is_oos_divergence.md"><img alt="IS 수익 팩터 2.16~3.51 대 OOS 1.38~1.58, 7개 변형" src="insights/post_011/post_011_hero.png" width="100%"></a></p>
 
 <p align="center"><sub>대표 결과: IS에서 최적화한 7개 변형 모두 OOS에서 수익 팩터의 65% 미만만 유지했습니다 (포스트 011).</sub></p>
 
@@ -71,7 +71,7 @@ uv run --with matplotlib --with numpy python insights/post_011/post_011_is_oos_d
 | <a href="insights/post_008/post_008_leverage_vs_slots.md"><img src="insights/post_008/post_008_leverage_vs_slots.png" width="160" alt="포스트 008 차트"></a> | **008 · [레버리지 확대 vs 포지션 분산?](insights/post_008/post_008_leverage_vs_slots.md)**<br>리스크 스케일링 | 5슬롯 × 1배와 1슬롯 × 5배는 수익률은 비슷하지만 MaxDD는 72.9% vs 99.8%로 갈립니다. 원인은 거래 간 PnL 상관계수 ρ = 0.051입니다. |
 | <a href="insights/post_009/post_009_monte_carlo_humility.md"><img src="insights/post_009/post_009_monte_carlo_humility.png" width="160" alt="포스트 009 차트"></a> | **009 · [몬테카를로가 가르쳐준 겸손함](insights/post_009/post_009_monte_carlo_humility.md)**<br>낙폭 추정 | 10,000회 부트스트랩 경로 중 99.1%가 수익으로 끝났지만 MaxDD 중앙값도 73.6%에 달했고, 평균 수익은 중앙값의 12배였습니다. |
 | <a href="insights/post_010/post_010_exit_mode_beats_tpsl.md"><img src="insights/post_010/post_010_exit_mode_beats_tpsl.png" width="160" alt="포스트 010 차트"></a> | **010 · [미처 최적화하지 않는 청산 방식](insights/post_010/post_010_exit_mode_beats_tpsl.md)**<br>청산 전략 | 고정 TP/SL은 25개 그리드 중 10개만 손익비 ≥ 1을 달성한 반면, 분할 익절 + 트레일은 25개 전부가 달성했습니다. PF는 101개 변형 전체에서 1.23–1.35로 거의 움직이지 않았습니다. |
-| <a href="insights/post_011/post_011_is_oos_divergence.md"><img src="insights/post_011/post_011_is_oos_divergence.png" width="160" alt="포스트 011 차트"></a> | **011 · [IS PF는 2.16이었지만, OOS PF는 1.38이었습니다](insights/post_011/post_011_is_oos_divergence.md)**<br>워크포워드 현실성 | 엄격한 시계열 분할 7개 변형 검증에서 OOS/IS 비율은 0.45–0.64였으며, 0.85 기준을 넘은 변형은 7개 중 0개였습니다. |
+| <a href="insights/post_011/post_011_is_oos_divergence.md"><img src="insights/post_011/post_011_hero.png" width="160" alt="포스트 011 차트"></a> | **011 · [IS PF는 2.16이었지만, OOS PF는 1.38이었습니다](insights/post_011/post_011_is_oos_divergence.md)**<br>워크포워드 현실성 | 엄격한 시계열 분할 7개 변형 검증에서 OOS/IS 비율은 0.45–0.64였으며, 0.85 기준을 넘은 변형은 7개 중 0개였습니다. |
 | <a href="insights/post_012/post_012_yearly_consistency.md"><img src="insights/post_012/post_012_yearly_consistency.png" width="160" alt="포스트 012 차트"></a> | **012 · [132개 설정을 테스트했습니다. 매년 수익을 낸 것은 단 1개뿐입니다.](insights/post_012/post_012_yearly_consistency.md)**<br>연도별 일관성 | 132개 중 68개가 PF > 1 및 N > 1,000을 통과했지만 "2020–2025 무손실 연도" 조건을 추가하자 1개만 남았습니다. 2022년(루나, FTX)과 2023년(모멘텀 부재)이 핵심 필터였습니다. |
 | <a href="insights/post_013/post_013_kelly_leverage.md"><img src="insights/post_013/post_013_kelly_leverage.png" width="160" alt="포스트 013 차트"></a> | **013 · [켈리는 154배라 했지만 30배만 쓰는 이유](insights/post_013/post_013_kelly_leverage.md)**<br>포지션 사이징 | 승률이 25.9% → 62.9%로 오르며 풀 켈리가 약 5배(30.7배 → 154배) 뛰었지만, 켈리는 포트폴리오가 아니라 개별 거래 기준이므로 레버리지는 30배로 유지했습니다. |
 | <a href="insights/post_014/post_014_mfe_exit_gap.md"><img src="insights/post_014/post_014_mfe_exit_gap.png" width="160" alt="포스트 014 차트"></a> | **014 · [백테스트는 +$125, 실전은 -$33. 같은 신호, 같은 봉.](insights/post_014/post_014_mfe_exit_gap.md)**<br>체결 모델 | 장중 트레일링 청산 vs 봉 마감 청산의 차이로 거래당 평균 31bp 격차가 발생했고, 트레일에 걸린 14.7%의 거래에서 PF가 1.99 → 1.41로 떨어졌습니다. |
@@ -80,6 +80,7 @@ uv run --with matplotlib --with numpy python insights/post_011/post_011_is_oos_d
 
 - **실전 운용 실적이 아닙니다:** 이 저장소는 과거 데이터와 모의·실전 비교 실험의 검증 과정을 기록한 것이며, 감사된 펀드 수익률이 아닙니다.
 - **투자 조언이 아닙니다:** 어떤 파라미터 설정이나 시그널도 향후 시장 국면에서 계속 작동한다고 주장하지 않습니다.
+- **완료된 기록입니다:** 실험은 끝났고 추가 실험 계획은 없습니다. 질문에는 이미 있는 글과 데이터로 답합니다.
 - **시스템 코드는 별도 저장소에 있습니다:** 기반 엔진은 [quantbox](https://github.com/younghwan91/quantbox)이며, 이 저장소는 분석 결과와 차트 재현 스크립트를 담고 있습니다.
 
 ## 같은 저자의 도구
