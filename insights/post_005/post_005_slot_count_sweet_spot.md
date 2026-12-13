@@ -1,5 +1,8 @@
 # Post 005 — The Slot Count Sweet Spot
 
+> [!WARNING]
+> **Correction (2026-12-14):** Calmar and annual return here come from a backtest metric that compounds every trade on full equity regardless of how many slots are open, so Calmar rises with trade count by construction. "Calmar peaks at 10 slots" is an artifact of that metric, not a validated finding. See the [audit note](../../docs/audit-2026-12.md).
+
 **Source:** r39 · commit `d70cd2f` · 2026-03-02  
 **Script:** `research/active/r31_r40/r39_scaling_yearly.py`
 

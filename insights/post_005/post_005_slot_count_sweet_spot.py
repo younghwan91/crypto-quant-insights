@@ -126,7 +126,7 @@ ax3.annotate("Peak at\n10 slots",
              arrowprops=dict(arrowstyle="->", color=GOLD, lw=1.5))
 
 fig.text(0.5, 0.01,
-         "Source: r39 · 132 variants · 6yr live Binance data · 1–15 slot sweep",
+         "Source: r39 · 132 variants · 6yr historical Binance data (backtest) · 1–15 slot sweep",
          ha="center", fontsize=10, color="#8b949e",
          bbox=dict(facecolor=BG, edgecolor=GRID, boxstyle="round,pad=0.3"))
 

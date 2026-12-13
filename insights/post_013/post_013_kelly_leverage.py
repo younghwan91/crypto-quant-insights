@@ -151,7 +151,7 @@ fig.text(0.50, 0.88,
          ha='center', fontsize=10, color=TEXT_SUB)
 
 fig.text(0.50, 0.04,
-         '60 USDT-M perpetuals  ·  6yr live Binance data  ·  '
+         '60 USDT-M perpetuals  ·  6yr historical Binance data (backtest)  ·  '
          'Kelly computed from live WR/RR metrics  ·  MA: WR=36.7%, RR=2.21, Kelly=20.1x (adopted: 21x)',
          ha='center', fontsize=9, color=TEXT_SUB, style='italic')
 

@@ -1,5 +1,8 @@
 # Quant Insight #013 — Kelly Said 154x. We Run 30x. Here's Why.
 
+> [!WARNING]
+> **Correction (2026-12-14):** The source (r63) computed half-Kelly leverage: 30.7x → 154.6x are already half-Kelly (f* 6.1% → 30.9%). The "Full Kelly" label and the extra halving to 15x / 77x below are wrong. The conclusion, that 30x sits well below the Kelly estimate, is unchanged. See the [audit note](../../docs/audit-2026-12.md).
+
 **Chart:** `post_013_kelly_leverage.png`  
 **Research base:** Kelly Criterion re-computation after strategy improvement  
 **Data:** 6yr Binance USDT-M · 60 symbols · live WR/RR metrics
@@ -63,4 +66,4 @@ See `post_013_kelly_leverage.txt`
 
 ---
 
-*60 USDT-M perpetuals · 6yr live Binance data · Kelly computed from live WR/RR metrics*
+*60 USDT-M perpetuals · 6yr historical Binance data (backtest) · Kelly computed from live WR/RR metrics*

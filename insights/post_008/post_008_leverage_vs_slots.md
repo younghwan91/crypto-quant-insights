@@ -1,5 +1,8 @@
 # Post 008 — More Leverage or More Positions?
 
+> [!WARNING]
+> **Correction (2026-12-14):** The "same leverage, more positions" framing is wrong: each slot was sized at 100% of equity, so 5 slots meant up to 5x gross exposure. Returns also compound every trade on full equity. The MaxDD contrast is real in the backtest but is not an equal-leverage comparison. See the [audit note](../../docs/audit-2026-12.md).
+
 ## Research Source
 `docs/backtest_results/202603/20260302_9d01aa4_scaling_r38.md` (Part 5: leverage vs slot diversification)
 

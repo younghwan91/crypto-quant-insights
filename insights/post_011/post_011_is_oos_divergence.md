@@ -1,5 +1,8 @@
 # Quant Insight #011 — Your IS PF Was 2.16. Your OOS PF Was 1.38.
 
+> [!WARNING]
+> **Correction (2026-12-14):** The chart now uses the real r59 rows; earlier versions interpolated variants B–F (range and 0-of-7 result unchanged). The 7 candidates were picked from a full-period sweep and re-scored on a calendar split, so the OOS years were not unseen. Trailing exits were simulated on bars, so all PFs are upper bounds. See the [audit note](../../docs/audit-2026-12.md).
+
 **Chart:** `post_011_is_oos_divergence.png`  
 **Research base:** IS/OOS validation · 7 parameter variants · 60 USDT-M perpetuals  
 **Data:** 6yr Binance USDT-M · IS: 2020-2022 (2.9yr) / OOS: 2023-2025 (3.1yr) · strict temporal split
@@ -8,7 +11,7 @@
 
 ## Key Finding
 
-7 parameter variants were optimized on IS data only, then evaluated on OOS without modification.
+7 parameter candidates from a full-period (2020–2026) sweep were re-scored on a calendar split. The OOS years were not unseen during selection, so this is a split re-score, not a clean holdout.
 
 | Metric | Range |
 |--------|-------|
@@ -45,4 +48,4 @@ See `post_011_is_oos_divergence.txt`
 
 ---
 
-*60 USDT-M perpetuals · 6yr live Binance data · 7 variants · IS: 2020-2022 / OOS: 2023-2025 · strict temporal split*
+*60 USDT-M perpetuals · 6yr historical Binance data (backtest) · 7 variants · IS: 2020-2022 / OOS: 2023-2025 · strict temporal split*

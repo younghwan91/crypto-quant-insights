@@ -1,5 +1,7 @@
 # 소개(런치) 계획
 
+> **보류 (2026-12-14):** 감사([audit-2026-12.md](audit-2026-12.md)) 결과 001–004를 철회하고 나머지 대부분을 정정했다. 아래 계획과 [초안](launch/drafts.md)은 감사 전 숫자를 담고 있어 이대로는 쓰지 않는다. 다시 소개할지는 따로 정한다.
+
 이 레포는 완성된 기록이다. 새 실험이나 컴퓨팅 자원 없이, 지금 있는 교훈 14개를 한 번 제대로 소개하는 것이 목표다.
 
 - **완료 기준:** r/algotrading 글 1개와 HN 링크 1개를 올리고, 첫날 댓글에 답한다.
@@ -15,7 +17,7 @@
 - [x] README 히어로용 세로형(모바일) 차트를 만들고 `Break-even` 글자 겹침을 고친다. Reddit·HN 유입은 대부분 휴대폰이다.
 - [x] 소셜 미리보기 이미지(1280×640)를 만든다. 파일은 `insights/post_011/post_011_social_preview.png`. 업로드는 API가 없어 사용자가 Settings → Social preview 에서 한다.
 - [x] 게시 초안(r/algotrading 본문, HN 제목, X 스레드)을 [`docs/launch/drafts.md`](launch/drafts.md) 에 둔다.
-- [ ] `release/0.1.0` 으로 `main` 에 반영하고 `v0.1.0` 태그를 단다. 방문자는 기본 브랜치 `main` 을 본다.
+- [x] `release/0.1.0` 으로 `main` 에 반영하고 `v0.1.0` 태그를 단다. 방문자는 기본 브랜치 `main` 을 본다.
 
 ### 2. r/algotrading 텍스트 글 (메인)
 

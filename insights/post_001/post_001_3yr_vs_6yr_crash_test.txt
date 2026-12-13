@@ -1,3 +1,5 @@
+[RETRACTED (2026-12-14)] the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28). After the fix, the same signal on the same 6-year, 50-symbol data had PF 0.877 at zero cost, so the drawdown comparisons below are not meaningful. Separately, the 0.12 → 0.61 correlation and "#7 of 19" figures have no source in the research.
+
 The #1 Config on 3 Years Became #7 on 6 Years
 
 Same strategy. Same data source. Different window length.
@@ -16,7 +18,7 @@ One practical check worth running: decompose your total return by year. If 2020-
 
 Note: this covers USDT-M perpetuals during a window that includes significant bull market periods. The crash-period correlation numbers reflect crypto-specific behavior and may not generalize to other asset classes.
 
-50 USDT-M perpetuals · 6yr live Binance data · 19 variants · COVID / China ban / Luna / FTX included
+50 USDT-M perpetuals · 6yr historical Binance data (backtest) · 19 variants · COVID / China ban / Luna / FTX included
 
 #AlgoTrading #QuantFinance #CryptoTrading #Backtesting #RiskManagement
 
@@ -42,4 +44,4 @@ Note: this covers USDT-M perpetuals during a window that includes significant bu
 
 참고: 2020~2026 데이터는 역대급 강세장을 포함한다. 크래시 구간의 상관계수 급등은 크립토 특화 현상으로, 다른 자산군에 그대로 적용하기 어렵다.
 
-바이낸스 USDT-M 선물 50종목 · 6년 실데이터 · 19개 변형 · COVID/중국 채굴 금지/루나/FTX 포함
+바이낸스 USDT-M 선물 50종목 · 6년 과거 데이터 백테스트 · 19개 변형 · COVID/중국 채굴 금지/루나/FTX 포함

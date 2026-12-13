@@ -3,7 +3,7 @@ Quant Insight #011 — "Your In-Sample PF Was 2.16. Your Out-of-Sample PF Was 1.
 ====================================================================================
 Research base: r59 OOS validation (2026-03-11)
 Data: 60 USDT-M perpetuals, 6yr, IS: 2020-2022 / OOS: 2023-2025
-7 parameter variants, optimized on IS only, evaluated on OOS without modification.
+7 candidates from a full-period sweep, re-scored on IS / OOS calendar halves.
 """
 from pathlib import Path
 import numpy as np
@@ -11,15 +11,16 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
 # ── Data from r59 (2026-03-11) ─────────────────────────────────────────────
-# 7 variants optimized on IS (2020-2022), evaluated on OOS (2023-2025)
+# source: commit 774346d, docs/backtest_results/202603/20260311_aa070d6_r59_oos_validation.md
+# 7 candidates from the r58 full-period sweep, re-scored on a calendar split (sorted by IS PF)
 variants = [
     # (label,           IS_PF,  OOS_PF, OOS/IS)
     ("Variant A",        2.16,   1.38,  0.64),
-    ("Variant B",        2.41,   1.42,  0.59),
-    ("Variant C",        2.67,   1.47,  0.55),
-    ("Variant D",        2.93,   1.49,  0.51),
-    ("Variant E",        3.14,   1.51,  0.48),
-    ("Variant F",        3.35,   1.55,  0.46),
+    ("Variant B",        2.55,   1.45,  0.57),
+    ("Variant C",        2.59,   1.43,  0.55),
+    ("Variant D",        2.76,   1.49,  0.54),
+    ("Variant E",        2.97,   1.51,  0.51),
+    ("Variant F",        2.99,   1.52,  0.51),
     ("Variant G",        3.51,   1.58,  0.45),
 ]
 
@@ -144,7 +145,7 @@ fig.text(0.50, 0.88,
          ha='center', fontsize=10, color=TEXT_SUB)
 
 fig.text(0.50, 0.04,
-         '60 USDT-M perpetuals  ·  6yr live Binance data  ·  '
+         '60 USDT-M perpetuals  ·  6yr historical Binance data (backtest)  ·  '
          '7 variants  ·  IS: 2020–2022 / OOS: 2023–2025  ·  strict temporal split',
          ha='center', fontsize=9, color=TEXT_SUB, style='italic')
 
