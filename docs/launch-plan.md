@@ -12,8 +12,8 @@
 - [x] README `Caveats` 에 한 줄을 추가한다: 기록용 레포이고 추가 실험 계획은 없다는 내용. 소개 뒤 "이건 돌려 봤냐"는 질문에 기대치를 미리 맞춰 둔다.
 - [x] About topics(`algorithmic-trading`, `backtesting`, `crypto`, `quant` 등 14개). 이미 달려 있다.
 - [x] 첫 화면 차트(post 011)가 GitHub 다크 모드와 모바일에서 잘 보이는지 확인한다. 불투명한 어두운 배경이라 두 테마 모두 괜찮다. 다만 390px 폭에서는 막대 숫자가 3~4px로 줄어 읽히지 않고, `Break-even` 글자가 막대와 겹친다.
-- [ ] README 히어로용 세로형(모바일) 차트를 만들고 `Break-even` 글자 겹침을 고친다. Reddit·HN 유입은 대부분 휴대폰이다.
-- [ ] 소셜 미리보기 이미지(1280×640)를 만든다. 업로드는 API가 없어 사용자가 Settings → Social preview 에서 한다.
+- [x] README 히어로용 세로형(모바일) 차트를 만들고 `Break-even` 글자 겹침을 고친다. Reddit·HN 유입은 대부분 휴대폰이다.
+- [x] 소셜 미리보기 이미지(1280×640)를 만든다. 파일은 `insights/post_011/post_011_social_preview.png`. 업로드는 API가 없어 사용자가 Settings → Social preview 에서 한다.
 - [ ] 게시 초안(r/algotrading 본문, HN 제목, X 스레드)을 `docs/launch/` 에 둔다.
 - [ ] `release/0.1.0` 으로 `main` 에 반영하고 `v0.1.0` 태그를 단다. 방문자는 기본 브랜치 `main` 을 본다.
 
