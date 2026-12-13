@@ -1,3 +1,5 @@
+[CORRECTION (2026-12-14)] The headline is wrong. The r39 filter was PF > 1.0, N > 1,000 and at most one losing year: 68 of 132 configs passed it, and several (including the top-ranked one) had no losing year, not just one. Some yearly values in the chart were hard-coded rather than taken from the source. Calmar here also uses the compounding metric described in post 005's correction.
+
 Every Configuration Lost Money in At Least One Year. Except This One.
 
 132 variants. 6 years of data. Only one was positive every single year.
@@ -14,7 +16,7 @@ The critical point is methodological: if you rank configurations by full-period 
 
 Caveat: 6 years of data includes the most exceptional bull market in crypto history (2020-2021). Zero-losing-year performance over this window doesn't guarantee similar consistency in future regimes. The OOS question remains open.
 
-60 USDT-M perpetuals · 6yr live Binance data · 132 configurations · Zero-losing-year criterion · 2020-2025
+60 USDT-M perpetuals · 6yr historical Binance data (backtest) · 132 configurations · Zero-losing-year criterion · 2020-2025
 
 #AlgoTrading #QuantFinance #Backtesting #CryptoTrading #RiskManagement
 
@@ -38,4 +40,4 @@ Caveat: 6 years of data includes the most exceptional bull market in crypto hist
 
 주의: 6년 데이터는 크립토 역사상 가장 특별한 강세장(2020~2021)을 포함한다. 이 구간의 무손실 성과가 미래 레짐에서도 이어진다는 보장은 없다.
 
-바이낸스 USDT-M 선물 60종목 · 6년 실데이터 · 132개 구성 · 무손실 연도 기준 · 2020~2025
+바이낸스 USDT-M 선물 60종목 · 6년 과거 데이터 백테스트 · 132개 구성 · 무손실 연도 기준 · 2020~2025

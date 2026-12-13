@@ -1,3 +1,5 @@
+[RETRACTED (2026-12-14)] the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28). Every EV in the post comes from that filter, and the analysis was never repeated after the fix.
+
 Long EV Fell 64% in Six Years. The Gap to Short EV Almost Inverted.
 
 In 2020-2021, the long side had more than 2× the expected value per trade of the short side on the same symbols. By 2025, the gap had compressed to near zero.
@@ -14,7 +16,7 @@ One practical cross-check: run your strategy separately on 2020-2022 and 2023-20
 
 Note: this analysis covers crypto-specific behavior during a period that included extraordinary bull and bear cycles. The magnitude of directional asymmetry shifts is likely higher than what you'd observe in traditional assets.
 
-60 USDT-M perpetuals · 6yr live Binance data · Long/short EV measured per intraday bar · 2020-2025
+60 USDT-M perpetuals · 6yr historical Binance data (backtest) · Long/short EV measured per intraday bar · 2020-2025
 
 #AlgoTrading #QuantFinance #CryptoTrading #Backtesting #RiskManagement
 
@@ -38,4 +40,4 @@ Note: this analysis covers crypto-specific behavior during a period that include
 
 참고: 이 데이터는 크립토 역사상 특이한 강세·약세 사이클을 포함한다. 방향성 비대칭 변화의 규모는 전통 자산보다 클 가능성이 높다.
 
-바이낸스 USDT-M 선물 60종목 · 6년 실데이터 · 인트라데이 봉 기준 롱/숏 EV 측정 · 2020~2025
+바이낸스 USDT-M 선물 60종목 · 6년 과거 데이터 백테스트 · 인트라데이 봉 기준 롱/숏 EV 측정 · 2020~2025

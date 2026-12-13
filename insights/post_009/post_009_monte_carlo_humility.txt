@@ -1,8 +1,10 @@
+[CORRECTION (2026-12-14)] The trade pool is a backtest (3,713 simulated trades), not live trades. Its trailing exits were simulated on bars, which a later quantbox check (2026-08) showed overstates trailing-stop PnL, so the EV is an upper bound. The claim that the edge is statistically robust is withdrawn.
+
 Monte Carlo Said I'd Have $390K. It Also Said 21% Chance of Ruin.
 
 Both numbers came from the same 10,000-path simulation.
 
-Starting with $2,000, using bootstrap resampling from a live trade pool across 4.73 years of Binance data, the simulation ran 785 trades per path (one year, compounded).
+Starting with $2,000, using bootstrap resampling from a backtest trade pool across 4.73 years of Binance data, the simulation ran 785 trades per path (one year, compounded).
 
 Final balance percentiles after 1 year:
 
@@ -46,7 +48,7 @@ Worth running this kind of simulation before sizing up: the upside percentiles a
 
 같은 시뮬레이션에서 나온 숫자들이다.
 
-$2,000 시작 자본, 4.73년치 바이낸스 실거래 풀에서 부트스트랩 리샘플링, 연간 785회 거래 복리 적용. 10,000개 경로.
+$2,000 시작 자본, 4.73년치 바이낸스 데이터 백테스트 거래 풀에서 부트스트랩 리샘플링, 연간 785회 거래 복리 적용. 10,000개 경로.
 
 1년 후 최종 잔고:
 

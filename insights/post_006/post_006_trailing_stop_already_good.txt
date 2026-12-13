@@ -1,3 +1,5 @@
+[CORRECTION (2026-12-14)] This used the same R12 harness as the Calmar-1,004 baseline, and the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28). The absolute Calmar and PnL values are inflated; whether the relative ranking of trailing variants survives the fix was not rechecked. Exits were also simulated on bars, which overstates trailing-stop fills.
+
 Your Trailing Stop Is Probably Already Good Enough
 
 There's a tempting assumption that trailing stop logic is something you can meaningfully improve through complex mechanics — dynamic tightening, step-up phases, volume-weighted floors. We spent a research cycle testing 24 variants to see if that was true.
@@ -14,7 +16,7 @@ The one variant that actually helped was a tighter trail distance (0.7× the bas
 
 If you're spending optimization time on trailing stop complexity, it may be worth checking how much of your trade population actually reaches the runner phase — and what's determining exits on the majority that don't.
 
-24 trailing stop variants · 6yr live Binance data · 50 USDT-M perpetuals · 16,584 base trades
+24 trailing stop variants · 6yr historical Binance data (backtest) · 50 USDT-M perpetuals · 16,584 base trades
 
 #AlgoTrading #QuantFinance #CryptoTrading #Backtesting #SystematicTrading
 
@@ -38,4 +40,4 @@ If you're spending optimization time on trailing stop complexity, it may be wort
 
 트레일링 스탑 복잡화에 최적화 시간을 쓰고 있다면, 한 번 확인해볼 만하다: 실제 거래 중 러너 단계에 도달하는 비율이 얼마인지, 그리고 그 비율이 아닌 대다수 거래의 청산을 뭐가 결정하고 있는지.
 
-24개 트레일링 스탑 변형 · 6년 실데이터 · 바이낸스 USDT-M 선물 50종목 · 기준 거래 16,584건
+24개 트레일링 스탑 변형 · 6년 과거 데이터 백테스트 · 바이낸스 USDT-M 선물 50종목 · 기준 거래 16,584건

@@ -151,7 +151,7 @@ ax3.annotate('Short WR: only\n−9.2pp drop',
 fig.text(0.5, 0.94, 'The Long Bias That Stopped Working — 6 Years of Crypto Direction Asymmetry',
          ha='center', fontsize=15, fontweight='bold', color=TEXT_MAIN)
 fig.text(0.5, 0.905,
-         '50 USDT-M perpetuals  |  6yr live Binance data  |  17,165 trades  |  L: 8,452 / S: 8,713',
+         '50 USDT-M perpetuals  |  6yr historical Binance data (backtest)  |  17,165 trades  |  L: 8,452 / S: 8,713',
          ha='center', fontsize=9.5, color=TEXT_SUB)
 fig.text(0.5, 0.01,
          'Longs had a structural EV advantage of +1.84pp per trade in 2020-21. '

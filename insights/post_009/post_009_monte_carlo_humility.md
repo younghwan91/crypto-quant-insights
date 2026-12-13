@@ -1,5 +1,8 @@
 # Post 009 — Monte Carlo Humility
 
+> [!WARNING]
+> **Correction (2026-12-14):** The trade pool is a backtest (3,713 simulated trades), not live trades. Its trailing exits were simulated on bars, which a later quantbox check (2026-08) showed overstates trailing-stop PnL, so the EV is an upper bound. The claim that the edge is statistically robust is withdrawn. See the [audit note](../../docs/audit-2026-12.md).
+
 ## Research Source
 `docs/backtest_results/202603/20260307_3a2d26b_r46_monte_carlo.md`
 

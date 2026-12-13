@@ -9,6 +9,7 @@ seven IS -> OOS pairs as one dumbbell chart with large type, in two sizes:
 - post_011_social_preview.png 1280 x 640, GitHub social preview card
 
 Numbers are the same r59 values as post_011_is_oos_divergence.py.
+The ratio is computed from the rounded PFs; r59 reports 0.637 ... 0.450.
 """
 from pathlib import Path
 import numpy as np
@@ -17,11 +18,11 @@ import matplotlib.pyplot as plt
 variants = [
     # (label, IS_PF, OOS_PF)
     ("A", 2.16, 1.38),
-    ("B", 2.41, 1.42),
-    ("C", 2.67, 1.47),
-    ("D", 2.93, 1.49),
-    ("E", 3.14, 1.51),
-    ("F", 3.35, 1.55),
+    ("B", 2.55, 1.45),
+    ("C", 2.59, 1.43),
+    ("D", 2.76, 1.49),
+    ("E", 2.97, 1.51),
+    ("F", 2.99, 1.52),
     ("G", 3.51, 1.58),
 ]
 THRESHOLD = 0.85

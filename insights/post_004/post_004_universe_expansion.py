@@ -166,7 +166,7 @@ fig.text(0.5, 0.960,
          'More Symbols, More Alpha? — Universe Expansion from 20 to 50',
          ha='center', fontsize=15, fontweight='bold', color=TEXT_MAIN)
 fig.text(0.5, 0.915,
-         '3yr live Binance data  |  20 / 30 / 40 / 50 USDT-M perpetuals  |  same strategy, same slot count, same logic',
+         '3yr historical Binance data (backtest)  |  20 / 30 / 40 / 50 USDT-M perpetuals  |  same strategy, same slot count, same logic',
          ha='center', fontsize=9.5, color=TEXT_SUB)
 fig.text(0.5, 0.01,
          'A larger candidate pool does not dilute quality — it raises it. '

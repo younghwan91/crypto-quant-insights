@@ -1,3 +1,5 @@
+[CORRECTION (2026-12-14)] The source (r63) computed half-Kelly leverage: 30.7x → 154.6x are already half-Kelly (f* 6.1% → 30.9%). The "Full Kelly" label and the extra halving to 15x / 77x below are wrong. The conclusion, that 30x sits well below the Kelly estimate, is unchanged.
+
 Kelly Said 154x. We Run 30x. Here's Why That's the Right Choice.
 
 The Kelly Criterion gave us a lever size of 154x. We didn't take it. This is what happens when the math changes faster than your risk framework.
@@ -16,7 +18,7 @@ Half-Kelly at 154x would imply 77x leverage per position, or 770% of equity at r
 
 The appropriate response to improving parameters isn't to re-lever to the new Kelly. It's to treat the new Kelly number as confirmation that the current risk budget is conservative, and evaluate whether the strategy can absorb more capital through additional position slots — not more leverage per slot.
 
-60 USDT-M perpetuals · 6yr live Binance data · Kelly computed from live WR/RR metrics · MA: WR=36.7%, RR=2.21, Kelly=20.1x (adopted 21x)
+60 USDT-M perpetuals · 6yr historical Binance data (backtest) · Kelly computed from live WR/RR metrics · MA: WR=36.7%, RR=2.21, Kelly=20.1x (adopted 21x)
 
 #AlgoTrading #QuantFinance #RiskManagement #CryptoTrading #QuantResearch
 
@@ -42,4 +44,4 @@ WR 상승의 원인은 두 가지였다. 하나는 눌림목 진입 필터 도�
 
 파라미터가 개선됐을 때 올바른 대응은 레버를 다시 켈리에 맞추는 것이 아니다. 새 켈리 숫자를 "현재 리스크 예산이 보수적이다"는 확인으로 쓰고, 슬롯당 레버가 아니라 슬롯 수를 늘려 추가 자본을 흡수하는 방안을 검토하는 것이다.
 
-바이낸스 USDT-M 선물 60종목 · 6년 실데이터 · 라이브 WR/RR로 켈리 계산 · MA: WR=36.7%, RR=2.21, 켈리=20.1배(채택: 21배)
+바이낸스 USDT-M 선물 60종목 · 6년 과거 데이터 백테스트 · 라이브 WR/RR로 켈리 계산 · MA: WR=36.7%, RR=2.21, 켈리=20.1배(채택: 21배)

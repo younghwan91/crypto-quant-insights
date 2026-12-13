@@ -1,5 +1,8 @@
 # Launch drafts
 
+> [!CAUTION]
+> **On hold (2026-12-14).** These drafts predate the [December 2026 audit](../audit-2026-12.md) and quote numbers it retracted or corrected (posts 001, 011, 012, 014). Do not post them as written.
+
 Copy-paste drafts for the launch in [launch-plan.md](../launch-plan.md). Every number below is quoted from the linked post; if a post changes, change the draft with it.
 
 Repo link used throughout: `https://github.com/younghwan91/crypto-quant-insights`

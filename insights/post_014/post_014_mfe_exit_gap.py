@@ -178,7 +178,7 @@ fig.text(0.50, 0.88,
          ha='center', fontsize=10, color=TEXT_SUB)
 
 fig.text(0.50, 0.04,
-         '60 USDT-M perpetuals  ·  6yr live Binance data  ·  '
+         '60 USDT-M perpetuals  ·  6yr historical Binance data (backtest)  ·  '
          '10,791 directional trades  ·  trail exit analysis  ·  intrabar vs bar-close model',
          ha='center', fontsize=9, color=TEXT_SUB, style='italic')
 

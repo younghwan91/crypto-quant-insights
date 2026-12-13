@@ -137,7 +137,7 @@ ax3.text(0.5, 0.08,
          bbox=dict(facecolor=GRID, edgecolor=GRID, boxstyle="round,pad=0.4"))
 
 fig.text(0.5, 0.01,
-         "Source: r42 · 224 variants (Low/Mid/High vol) · 6yr live Binance data · 50 USDT-M perpetuals",
+         "Source: r42 · 224 variants (Low/Mid/High vol) · 6yr historical Binance data (backtest) · 50 USDT-M perpetuals",
          ha="center", fontsize=10, color="#8b949e",
          bbox=dict(facecolor=BG, edgecolor=GRID, boxstyle="round,pad=0.3"))
 

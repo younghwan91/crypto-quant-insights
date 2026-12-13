@@ -1,5 +1,8 @@
 # Post 007 — I Tried Dynamic Parameters. Static Won.
 
+> [!WARNING]
+> **Correction (2026-12-14):** Annual return and Calmar here come from a backtest metric that compounds every trade on full equity regardless of open slots, so fewer trades mechanically means lower Calmar. The per-trade numbers stand; the "static won on Calmar" story does not. See the [audit note](../../docs/audit-2026-12.md).
+
 **Source:** r42 · commit `03b2b6b` · 2026-03-03  
 **Script:** `research/active/r41_r50/r42_regime_adaptive_vr.py`  
 **Verdict:** ❌ MARGINAL — not implemented

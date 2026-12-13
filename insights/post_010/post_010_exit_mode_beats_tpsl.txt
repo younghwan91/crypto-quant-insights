@@ -1,3 +1,5 @@
+[CORRECTION (2026-12-14)] the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28), which inflated win rate and PF for every variant; the grid was never re-run after the fix. The PF distribution panel in the chart was drawn from random numbers for illustration, not from the research data.
+
 The Exit You Never Optimize (But Should)
 
 We ran 101 exit combinations across 6 years of Binance data. The TP/SL level barely moved the profit factor. The exit structure moved it a lot.
@@ -20,7 +22,7 @@ The structural finding: the choice of exit mode had more influence on R:R outcom
 
 One more thing worth noting: extending max hold time had zero effect. None of the positions were hitting the time limit — they were all exiting naturally through the trail. Adding more time to a mechanism that's already not being used changes nothing.
 
-50 USDT-M perpetuals · 6yr live Binance data · 101 exit combinations · 5 TP × 5 SL × 4 exit modes
+50 USDT-M perpetuals · 6yr historical Binance data (backtest) · 101 exit combinations · 5 TP × 5 SL × 4 exit modes
 
 #AlgoTrading #QuantFinance #CryptoTrading #Backtesting #SystematicTrading
 
@@ -50,4 +52,4 @@ TP 5단계 × SL 5단계 × 청산 방식 4가지를 스윕했다. 25개 TP/SL �
 
 그리고 최대 보유 시간 연장은 효과가 없었다. 기간 제한에 걸리는 포지션이 애초에 없었다 — 모두 트레일로 자연스럽게 청산됐기 때문이다.
 
-바이낸스 USDT-M 선물 50종목 · 6년 실데이터 · 청산 조합 101개 · TP 5단계 × SL 5단계 × 청산 방식 4가지
+바이낸스 USDT-M 선물 50종목 · 6년 과거 데이터 백테스트 · 청산 조합 101개 · TP 5단계 × SL 5단계 × 청산 방식 4가지

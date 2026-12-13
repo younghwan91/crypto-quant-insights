@@ -1,3 +1,5 @@
+[RETRACTED (2026-12-14)] the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28). The win rates and the breakeven margins built on them are inflated, and the run was never repeated after the fix. The text's bootstrap claim is also unsupported: the source ran random entry-blocking, not a bootstrap.
+
 68.5% Win Rate. 6pp Safety Margin. One Bad Month Erases It.
 
 Win rate gets most of the attention. The number that matters more is the gap between your win rate and your breakeven win rate.
@@ -19,7 +21,7 @@ Two configurations held statistically positive edge (bootstrap PF > 1.0 in 97%+ 
 
 This measurement covers 6 years of USDT-M perpetuals including the 2020-2022 bull run. Win rate numbers from that window likely overstate what's available in calmer regimes.
 
-50 USDT-M perpetuals · 6yr live Binance data · 5 exit configurations · Bull / Chop / Bear regime classification
+50 USDT-M perpetuals · 6yr historical Binance data (backtest) · 5 exit configurations · Bull / Chop / Bear regime classification
 
 #AlgoTrading #QuantFinance #CryptoTrading #RiskManagement #Backtesting
 
@@ -48,4 +50,4 @@ This measurement covers 6 years of USDT-M perpetuals including the 2020-2022 bul
 
 참고: 데이터에 2020~2022년 강세장이 포함된다. 이 기간의 WR 수치는 조용한 시장보다 높게 나올 수 있다.
 
-바이낸스 USDT-M 선물 50종목 · 6년 실데이터 · 5가지 청산 방식 · 상승장/횡보장/하락장 구간별 분류
+바이낸스 USDT-M 선물 50종목 · 6년 과거 데이터 백테스트 · 5가지 청산 방식 · 상승장/횡보장/하락장 구간별 분류

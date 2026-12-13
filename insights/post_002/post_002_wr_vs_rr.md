@@ -1,5 +1,8 @@
 # Quant Insight #002 — Win Rate 70% vs R:R 2:1 — Which Actually Survives?
 
+> [!WARNING]
+> **Retracted (2026-12-14):** the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28). The win rates and the breakeven margins built on them are inflated, and the run was never repeated after the fix. The text's bootstrap claim is also unsupported: the source ran random entry-blocking, not a bootstrap. See the [audit note](../../docs/audit-2026-12.md).
+
 **Chart:** `post_002_wr_vs_rr.png`
 **Research base:** r8 stress test · commit `3f63b4c` · 2026-02-20
 **Data:** 6yr Binance USDT-M perpetuals · 50 symbols · 15m bars
