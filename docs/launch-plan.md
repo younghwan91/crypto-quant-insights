@@ -15,7 +15,7 @@
 - [x] README 히어로용 세로형(모바일) 차트를 만들고 `Break-even` 글자 겹침을 고친다. Reddit·HN 유입은 대부분 휴대폰이다.
 - [x] 소셜 미리보기 이미지(1280×640)를 만든다. 파일은 `insights/post_011/post_011_social_preview.png`. 업로드는 API가 없어 사용자가 Settings → Social preview 에서 한다.
 - [x] 게시 초안(r/algotrading 본문, HN 제목, X 스레드)을 [`docs/launch/drafts.md`](launch/drafts.md) 에 둔다.
-- [ ] `release/0.1.0` 으로 `main` 에 반영하고 `v0.1.0` 태그를 단다. 방문자는 기본 브랜치 `main` 을 본다.
+- [x] `release/0.1.0` 으로 `main` 에 반영하고 `v0.1.0` 태그를 단다. 방문자는 기본 브랜치 `main` 을 본다.
 
 ### 2. r/algotrading 텍스트 글 (메인)
 
