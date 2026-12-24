@@ -14,7 +14,7 @@ There's also a diminishing opportunity effect. Going from 1 to 5 slots gives a l
 
 The aggression score (annual return × Calmar) captures this trade-off: it peaked at 10 slots (1,086) and fell at 12 (1,024) despite higher raw return.
 
-Whether the right slot count is exactly 10 depends on the strategy and time period. But the shape of the curve — fast gains early, plateau then degradation in risk-adjusted terms — tends to appear consistently. Worth mapping out for any multi-position system.
+Whether the right slot count is exactly 10 depends on the strategy and time period. The shape of this curve also depends on the return metric, which rewards trade count, so it should not be read as a general rule.
 
 132 variants · 1–15 slot sweep · 6yr historical Binance data (backtest) · USDT-M perpetuals
 
@@ -23,6 +23,8 @@ Whether the right slot count is exactly 10 depends on the strategy and time peri
 
 ---
 
+
+[정정 (2026-12-14)] 연 수익률과 Calmar는 열린 슬롯 수와 무관하게 모든 거래를 전체 자본으로 복리 계산한 값이라, 거래가 많을수록 Calmar가 올라갑니다. "10슬롯에서 정점"은 이 지표가 만든 결과이며 검증된 발견이 아닙니다. 종목 간 날짜도 맞지 않아 어떤 거래들이 같은 슬롯을 두고 경쟁했는지도 신뢰할 수 없습니다.
 
 동시 포지션 수의 스윗스팟
 
@@ -38,6 +40,6 @@ Calmar는 1슬롯(2.2)에서 10슬롯(5.8)까지 꾸준히 개선됐다. 그런�
 
 공격성 점수(연 수익률 × Calmar)가 이 트레이드오프를 잘 보여준다: 10슬롯에서 정점(1,086)에 달한 후 12슬롯(1,024)에서 절대 수익률이 높아졌음에도 떨어진다.
 
-정확히 10슬롯이 맞는지는 전략과 기간에 따라 다르다. 하지만 이 곡선의 형태 — 초반의 빠른 개선, 이후 안정기, 그리고 위험 조정 기준에서의 역전 — 는 일관되게 나타나는 경향이 있다. 멀티 포지션 시스템이라면 한 번 그려볼 만하다.
+정확히 10슬롯이 맞는지는 전략과 기간에 따라 다르다. 이 곡선의 형태도 거래 수가 많을수록 유리한 수익 지표의 영향을 받았으므로, 일반적인 규칙으로 읽어서는 안 된다.
 
 132개 변형 · 슬롯 1~15개 스윕 · 6년 과거 데이터 백테스트 · 바이낸스 USDT-M 선물

@@ -18,7 +18,7 @@ The leverage paths deliver slightly more raw return. The multi-position paths de
 
 The explanation we gave was correlation: across the 50-symbol universe, the measured PnL correlation between concurrent trades was 0.051.
 
-Leverage doesn't get this benefit. When a leveraged position goes wrong, the full capital exposure moves against you at once. There's no averaging effect.
+When a leveraged position goes wrong, the full capital exposure moves against you at once.
 
 There's also a compounding effect in the other direction: at 1 slot × 5x leverage, the maximum drawdown across the full 6-year window reached 99.8%. One bad sequence of trades in that path left essentially nothing to compound. The 5-slot path never reached that scenario.
 
@@ -33,6 +33,8 @@ This backtest cannot answer that: its ρ = 0.051 was measured on trades that wer
 
 ---
 
+
+[정정 (2026-12-14)] 같은 레버리지끼리의 비교가 아닙니다. 슬롯마다 자본의 100%를 써서 5슬롯의 총 노출은 최대 5배였습니다. 수익률도 모든 거래를 전체 자본으로 복리 계산한 값입니다. ρ = 0.051은 실제로 겹치지 않은 거래끼리 잰 값이라 낙폭 차이를 설명하지 못합니다.
 
 레버리지를 높일까, 포지션 수를 늘릴까?
 
@@ -50,7 +52,7 @@ This backtest cannot answer that: its ρ = 0.051 was measured on trades that wer
 
 당시에는 상관관계로 설명했다. 50종목 유니버스에서 잰 동시 진행 거래 간 PnL 상관계수는 0.051이었다.
 
-레버리지는 이 혜택이 없다. 포지션 하나가 잘못되면 전체 자본이 한꺼번에 맞는다.
+레버리지를 쓴 포지션 하나가 잘못되면 전체 자본이 한꺼번에 맞는다.
 
 1슬롯 × 5배 레버리지 경로는 6년 중 최대 낙폭이 99.8%에 달했다. 한 번의 연속 손실 구간이 복리 기반을 거의 초기화한다. 5슬롯 경로는 그런 구간이 없었다.
 

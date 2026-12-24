@@ -6,9 +6,9 @@ Every Configuration Lost Money in At Least One Year. Except This One.
 
 We screened 132 parameter configurations across 6 years of Binance USDT-M perpetuals. The filter for "structural" candidates: PF > 1.0, trade count above 1,000, and at most one losing year. 68 of 132 passed. The top-ranked one had no losing year across 2020, 2021, 2022, 2023, 2024, and 2025, and it was not the only one.
 
-That configuration's worst year was 2023: +50.1%. Its best year was 2020: +517.9%. With 10 slots, max drawdown over the full 6-year period was 32.4% and the Calmar ratio 5.8.
+With unlimited slots, that configuration's worst year was 2023: +50.1%. Its best year was 2020: +517.9%. With 10 slots, max drawdown over the full 6-year period was 32.4% and the Calmar ratio 5.8.
 
-The mechanism worth understanding: the yearly constraint eliminates configurations that are simply well-calibrated to one or two strong years and underperform in the rest. 2022 and 2023 are the filters that matter most here — 2022 included Luna and FTX (sharp drawdowns testing risk controls), 2023 was a low-momentum environment that tested whether the edge survived without a bull market tailwind.
+The mechanism worth understanding: the yearly constraint eliminates configurations that are simply well-calibrated to one or two strong years and underperform in the rest. 2022 and 2023 are the filters that matter most here — 2022 included Luna and FTX (sharp drawdowns testing risk controls), 2023 was a low-momentum environment that tested whether the edge survived without a bull market tailwind. These blocks are not calendar years, though, so the events do not map cleanly onto them.
 
 The third-ranked configuration by our Calmar-weighted aggression score had one losing year, -2.8% in 2021. The presence of one losing year doesn't make it an invalid strategy — but it does change the drawdown sequencing risk.
 
@@ -24,15 +24,17 @@ Caveat: 6 years of data includes the most exceptional bull market in crypto hist
 ---
 
 
+[정정 (2026-12-14)] 제목이 틀렸습니다. 기준은 손실 연도 1개 이하였고 132개 중 68개가 통과했으며, 손실 연도가 없는 구성도 여러 개였습니다. Calmar는 모든 거래를 전체 자본으로 복리 계산한 값입니다. "2020"~"2025"는 달력 연도가 아니라 종목별 첫 봉부터 365일씩 나눈 구간입니다.
+
 132개 구성 중 모든 해에 수익을 낸 건 딱 하나였다.
 
 132개 파라미터 구성, 6년 데이터. 68개가 연도별 기준을 통과했고, 매년 흑자인 구성도 여러 개였다.
 
 바이낸스 USDT-M 선물 6년치로 132개 구성을 스크리닝했다. 기준: PF > 1.0, 거래 수 1,000+, 손실 연도 1개 이하. 132개 중 68개가 통과했다. 1위 구성은 2020, 2021, 2022, 2023, 2024, 2025 전부 흑자였고, 그런 구성은 하나가 아니었다.
 
-그 구성의 최악의 해: 2023년, +50.1%. 최고의 해: 2020년, +517.9%. 10슬롯 기준 6년 전체 최대 낙폭은 32.4%, 칼마는 5.8이었다.
+슬롯 제한이 없을 때 그 구성의 최악의 해: 2023년, +50.1%. 최고의 해: 2020년, +517.9%. 10슬롯 기준 6년 전체 최대 낙폭은 32.4%, 칼마는 5.8이었다.
 
-메커니즘: 연도별 필터가 "특정 해 운이 좋았던 구성"과 "구조적으로 작동하는 구성"을 구분해낸다. 가장 중요한 필터는 2022년과 2023년이었다. 2022년은 루나와 FTX가 있었고(리스크 관리 실력을 테스트하는 급락), 2023년은 저모멘텀 환경에서 강세장 없이 엣지가 살아남는지를 테스트했다.
+메커니즘: 연도별 필터가 "특정 해 운이 좋았던 구성"과 "구조적으로 작동하는 구성"을 구분해낸다. 가장 중요한 필터는 2022년과 2023년이었다. 2022년은 루나와 FTX가 있었고(리스크 관리 실력을 테스트하는 급락), 2023년은 저모멘텀 환경에서 강세장 없이 엣지가 살아남는지를 테스트했다. 다만 이 구간들은 달력 연도가 아니어서 이런 사건과 정확히 대응하지 않는다.
 
 칼마 가중 점수 기준 3위 구성은 손실 연도가 1개 있었다(2021년 -2.8%). 손실 연도 하나가 전략을 무효로 만들지는 않는다 — 하지만 낙폭 순서 리스크가 달라진다.
 

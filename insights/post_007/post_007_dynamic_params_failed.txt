@@ -16,7 +16,7 @@ Annual return: 187.2% → 134.0% (−53pp)
 Max drawdown: 32.4% → 42.6%
 Calmar ratio: 5.8 → 3.1
 
-Better trades, fewer of them, with higher drawdown. The adaptive system found higher-quality setups in some conditions but removed 637 trades (28% of the total) in the process. At 10 portfolio slots, that reduction in trade frequency more than offset the per-trade improvement.
+Better trades, fewer of them, with higher drawdown. The adaptive system found higher-quality setups in some conditions but removed 637 trades (28% of the total) in the process. Fewer trades lower annual return and Calmar by construction of this metric, so the drop does not show that static was better.
 
 The underlying reason seems to be that the signal itself already performs a form of regime filtering — in low-volatility conditions, fewer setups qualify naturally. Adding an explicit regime gate on top of that didn't improve selectivity meaningfully; it mostly reduced participation.
 
@@ -31,6 +31,8 @@ Static params held a Calmar of 5.8 across all six years without a losing year. T
 
 ---
 
+
+[정정 (2026-12-14)] 연 수익률과 Calmar는 모든 거래를 전체 자본으로 복리 계산한 값이라, 거래가 적으면 Calmar가 기계적으로 낮아집니다. 정적 파라미터의 거래당 수치는 유효하지만 "Calmar에서 정적이 이겼다"는 결론은 성립하지 않습니다. 종목 간 날짜가 맞지 않아 2020년 2월 이후 상장 종목의 BTC 레짐과 연도 구분도 틀렸습니다.
 
 동적 파라미터를 써봤다. 정적이 이겼다.
 
@@ -48,7 +50,7 @@ Static params held a Calmar of 5.8 across all six years without a losing year. T
 최대 낙폭: 32.4% → 42.6%
 Calmar 비율: 5.8 → 3.1
 
-더 좋은 거래, 더 적은 수, 그리고 더 높은 낙폭. 적응형 시스템이 일부 조건에서 더 질 좋은 셋업을 찾았지만, 그 과정에서 637개 거래(전체의 28%)를 제거했다. 10슬롯 포트폴리오에서 그 거래 빈도 감소가 거래당 개선을 상쇄하고도 남았다.
+더 좋은 거래, 더 적은 수, 그리고 더 높은 낙폭. 적응형 시스템이 일부 조건에서 더 질 좋은 셋업을 찾았지만, 그 과정에서 637개 거래(전체의 28%)를 제거했다. 이 지표에서는 거래가 줄면 연 수익률과 Calmar가 구조적으로 낮아지므로, 이 하락이 정적 파라미터가 더 낫다는 근거는 아니다.
 
 근본 원인으로 보이는 것은 신호 자체가 이미 일종의 레짐 필터링을 하고 있다는 점이다 — 저변동 구간에서는 자연스럽게 적격 셋업이 줄어든다. 그 위에 명시적 레짐 게이트를 추가해도 선택성이 의미 있게 개선되지 않고, 주로 참여를 줄이는 결과가 됐다.
 
