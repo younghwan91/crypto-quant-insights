@@ -83,9 +83,7 @@ for ax in [ax1, ax2, ax3]:
 x = np.arange(len(labels))
 w = 0.38
 
-bar_colors_3 = [cat_color(c) if c != "neutral" else '#3d444d' for c in cats]
-bar_colors_6 = [cat_color(c) if c != "neutral" else '#58a6ff' for c in cats]
-# Override: 3yr bars always muted blue, 6yr bars colored by outcome
+# 3yr bars always muted blue, 6yr bars colored by outcome
 bars3 = ax1.bar(x - w/2, dd3, w, color='#21262d', edgecolor='#444c56',
                 linewidth=0.8, label='MaxDD — 3-Year Backtest', zorder=3)
 bars6 = ax1.bar(x + w/2, dd6, w,

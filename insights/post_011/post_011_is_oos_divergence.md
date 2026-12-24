@@ -6,7 +6,7 @@
 ![Chart: Your IS PF Was 2.16. Your OOS PF Was 1.38.](post_011_is_oos_divergence.png)
 
 **Research base:** IS/OOS validation · 7 parameter variants · 60 USDT-M perpetuals  
-**Data:** 6yr Binance USDT-M · IS: 2020-2022 (2.9yr) / OOS: 2023-2025 (3.1yr) · strict temporal split
+**Data:** 6yr Binance USDT-M · IS: 2020-2022 (2.9yr) / OOS: 2023-01 to 2026-02 (3.1yr) · calendar split, OOS not unseen in selection
 
 ---
 
@@ -49,4 +49,4 @@ See `post_011_is_oos_divergence.txt`
 
 ---
 
-*60 USDT-M perpetuals · 6yr historical Binance data (backtest) · 7 variants · IS: 2020-2022 / OOS: 2023-2025 · strict temporal split*
+*60 USDT-M perpetuals · 6yr historical Binance data (backtest) · 7 variants · IS: 2020-2022 / OOS: 2023-2025 · calendar split, OOS not unseen in selection*

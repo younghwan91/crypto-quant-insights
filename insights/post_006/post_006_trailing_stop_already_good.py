@@ -46,13 +46,12 @@ variants = [
 
 labels = [v[0] for v in variants]
 calmars = [v[1] for v in variants]
-is_base = [v[3] for v in variants]
-is_best = [v[4] for v in variants]
 
 fig = plt.figure(figsize=(18, 11), facecolor=BG)
 fig.text(0.5, 0.960, "Your Trailing Stop Is Probably Already Good Enough",
          ha="center", va="center", fontsize=24, fontweight="bold", color=FG)
-fig.text(0.5, 0.915, "24 trailing stop innovations tested · Runner win rate 99.9% · Best improvement: +1.8% Calmar",
+fig.text(0.5, 0.915, "24 trailing stop innovations tested · Runner win rate 99.9% · Best improvement: +1.8% Calmar\n"
+         "Backtest · absolute values inflated by a 4h lookahead bug",
          ha="center", va="center", fontsize=13, color="#8b949e")
 
 gs = gridspec.GridSpec(1, 3, figure=fig,
@@ -64,17 +63,8 @@ ax1 = fig.add_subplot(gs[0:2])
 ax1.set_facecolor(BG)
 
 y = np.arange(len(variants))
-bar_colors = []
-for base, best in zip(is_base, is_best):
-    if best:
-        bar_colors.append(ACC2)
-    elif base:
-        bar_colors.append(GOLD)
-    else:
-        bar_colors.append(ACC1)
-
-# color zero-effect variants gray
-zero_effect = {"E-SU30", "F-SU50", "G-SU50E", "S-MH4", "T-MH5", "M-VwF5", "N-VwF3"}
+# gray: Calmar unchanged (O-PcSt and M-VwF5 differ slightly in return and trade count)
+zero_effect = {"E-SU30", "F-SU50", "G-SU50E", "S-MH4", "T-MH5", "M-VwF5", "N-VwF3", "O-PcSt"}
 bar_colors = []
 for v in variants:
     if v[0] in zero_effect:
@@ -93,7 +83,7 @@ for i, (bar, val) in enumerate(zip(bars, calmars)):
     ax1.text(val + 3, bar.get_y() + bar.get_height()/2,
              f"{val}", va="center", fontsize=8.5, color=FG)
 
-ax1.set_xlim(820, 1110)
+ax1.set_xlim(0, 1400)
 ax1.set_yticks(y)
 ax1.set_yticklabels(labels, fontsize=9)
 ax1.set_xlabel("Calmar Ratio", color=FG, fontsize=11)
@@ -109,10 +99,10 @@ legend_elements = [
     Patch(color=ACC2, label="Best (B-T07 tighter trail)"),
     Patch(color=GOLD, label="Baseline"),
     Patch(color=ACC1, label="Other variants"),
-    Patch(color=GRAY, label="Zero effect (same as baseline)"),
+    Patch(color=GRAY, label="Same Calmar as baseline"),
 ]
 ax1.legend(handles=legend_elements, facecolor=GRID, edgecolor=GRID,
-           labelcolor=FG, fontsize=9, loc="lower right")
+           labelcolor=FG, fontsize=9, loc="upper right")
 
 # ── Panel 3: Runner breakdown + bar comparison ────────────────────────────
 ax3 = fig.add_subplot(gs[2])

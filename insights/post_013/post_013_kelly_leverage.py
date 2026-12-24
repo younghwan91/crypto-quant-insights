@@ -11,12 +11,6 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
 # ── Data from r63 Kelly audit ───────────────────────────────────────────────
-# Two strategic states: initial and post-improvement
-states = {
-    'Initial\n(WR 25.9%, RR 3.75)': {'wr': 0.259, 'rr': 3.75, 'kelly': 30.7, 'adopted': 30},
-    'Post-improvement\n(WR 62.9%, RR 1.16)': {'wr': 0.629, 'rr': 1.16, 'kelly': 154.6, 'adopted': 30},
-}
-
 # Half-Kelly leverage as WR varies, one curve per R:R (r63: L = f*/2 × slots / SL)
 wr_range = np.linspace(0.20, 0.75, 200)
 
@@ -88,7 +82,7 @@ ax1.annotate('WR 25.9% → 62.9%\nR:R 3.75 → 1.16\n≈ 5× half-Kelly',
 # ── Chart 2: Kelly vs Adopted Leverage Comparison ─────────────────────────
 categories = ['Initial\n(WR 25.9%,\nRR 3.75)',
               'Post-improvement\n(WR 62.9%,\nRR 1.16)',
-              'MA Cluster\n(WR 36.7%,\nRR 2.21)']
+              'MA Cluster\n(WR 36.7%,\nRR 2.21, 2% SL)']
 kelly_vals   = [30.7,  154.6, 20.1]
 adopted_vals = [30.0,   30.0, 21.0]
 

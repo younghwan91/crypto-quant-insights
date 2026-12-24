@@ -91,7 +91,7 @@ fig.text(0.05, 0.80, '●', color=ACCENT, fontsize=15, va='center')
 fig.text(0.085, 0.80, 'IS 2020–22', color=TEXT_MAIN, fontsize=15, va='center')
 fig.text(0.30, 0.80, '●', color=ORANGE, fontsize=15, va='center')
 fig.text(0.335, 0.80, 'OOS 2023–25', color=TEXT_MAIN, fontsize=15, va='center')
-fig.text(0.05, 0.02, '60 Binance USDT-M perpetuals · strict temporal split',
+fig.text(0.05, 0.02, '60 Binance USDT-M perpetuals · backtest · OOS years were not unseen in selection',
          fontsize=12, color=TEXT_SUB, ha='left')
 out = HERE / 'post_011_hero.png'
 fig.savefig(out, dpi=150, facecolor=BG_DARK)
@@ -104,7 +104,7 @@ fig.patch.set_facecolor(BG_DARK)
 fig.text(0.05, 0.80, '14 lessons from validating\na crypto futures system',
          fontsize=26, fontweight='bold', color=TEXT_MAIN, ha='left', va='top',
          linespacing=1.25)
-fig.text(0.05, 0.50, 'Most of what looked good\ndid not survive out-of-sample.',
+fig.text(0.05, 0.50, 'Backtest profit factors shrank\n36–55% on the later years.',
          fontsize=20, color=TEXT_SUB, ha='left', va='top', linespacing=1.35)
 fig.text(0.05, 0.22, '●', color=ACCENT, fontsize=18, va='center')
 fig.text(0.075, 0.22, 'in-sample', color=TEXT_MAIN, fontsize=18, va='center')

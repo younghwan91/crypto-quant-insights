@@ -140,13 +140,13 @@ ax2.text(3, 0.12, 'All 7 variants\nbelow threshold',
 fig.text(0.50, 0.93, 'Your In-Sample PF Was 2.16. Your Out-of-Sample PF Was 1.38.',
          ha='center', fontsize=16, fontweight='bold', color=TEXT_MAIN)
 fig.text(0.50, 0.88,
-         'IS/OOS validation: 7 variants, 60 USDT-M perpetuals, '
-         'IS 2020–2022 / OOS 2023–2025 · strict temporal split',
+         'IS/OOS re-score: 7 variants, 60 USDT-M perpetuals, '
+         'IS 2020–2022 / OOS 2023–2025 · OOS not unseen in selection',
          ha='center', fontsize=10, color=TEXT_SUB)
 
 fig.text(0.50, 0.04,
          '60 USDT-M perpetuals  ·  6yr historical Binance data (backtest)  ·  '
-         '7 variants  ·  IS: 2020–2022 / OOS: 2023–2025  ·  strict temporal split',
+         '7 variants  ·  IS: 2020–2022 / OOS: 2023–2025  ·  calendar split',
          ha='center', fontsize=9, color=TEXT_SUB, style='italic')
 
 out = Path(__file__).parent / 'post_011_is_oos_divergence.png'

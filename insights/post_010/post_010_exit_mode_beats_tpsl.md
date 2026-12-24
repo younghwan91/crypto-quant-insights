@@ -28,7 +28,7 @@
 | Standard best      | 0.56 | 70.2% |
 | Trail best         | 0.75 | 63.7% |
 | Partial+Trail best | 1.16 | 67.6% |
-| PT+BE+Trail best   | 1.22 | 66.7% |
+| PT+BE+Trail (r7 overall champion; best by the same score is 1.16 / 67.6%) | 1.22 | 66.7% |
 
 ## Core Insight
 Switching exit mode changes the reported R:R, but the partial-exit R:R is not comparable with the other rows (see the note), and PF barely moves.

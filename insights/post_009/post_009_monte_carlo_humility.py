@@ -20,22 +20,21 @@ GOLD  = "#d29922"
 # Data from r46
 pct_labels = ["P1", "P5", "P10", "P25", "P50", "P75", "P90", "P95", "P99"]
 balances   = [2184, 9032, 20280, 83181, 390471, 1828848, 7151000, 15520185, 71821298]
-returns_pct = [9, 352, 914, 4059, 19424, 91342, 357450, 775909, 3590965]
 
 dd_pct_labels = ["P5", "P25", "P50", "P75", "P95"]
 dd_values     = [56.9, 66.3, 73.6, 81.2, 90.9]
 
 horizon_labels  = ["1 Day", "1 Week", "1 Month", "1 Year"]
-horizon_p50_ret = [0.2, 9.4, 54.0, 19424]   # return %
 horizon_prob    = [50.2, 61.4, 74.5, 99.1]  # P(profit) %
 horizon_mdd_p50 = [3.2, 20.8, 40.0, 73.6]  # MDD P50 %
 
 fig = plt.figure(figsize=(18, 10), facecolor=BG)
 fig.text(0.5, 0.955, "Monte Carlo Said I'd Have $390K. It Also Said 21% Chance of Ruin.",
          ha="center", fontsize=20, fontweight="bold", color=FG)
-fig.text(0.5, 0.910,
-         "10,000 paths · $2,000 initial · 785 trades/year · 4.73yr Binance trade pool · blended L/N=2.63",
-         ha="center", fontsize=11, color=SUB)
+fig.text(0.5, 0.940,
+         "10,000 paths · $2,000 initial · 785 trades/year · blended L/N=2.63\n"
+         "Pool: 3,713 backtest trades, not live · EV is an upper bound",
+         ha="center", va="top", fontsize=11, color=SUB)
 
 gs = gridspec.GridSpec(1, 3, figure=fig,
                        left=0.06, right=0.97, top=0.84, bottom=0.13, wspace=0.40)
@@ -115,7 +114,7 @@ ax3.legend(facecolor="#21262d", edgecolor=GRID, labelcolor=FG, fontsize=9,
            loc="upper left")
 
 # Key stats row
-fig.text(0.25, 0.04, "P(Profit after 1yr): 99.1%", ha="center", fontsize=11,
+fig.text(0.22, 0.04, "P(Profit after 1yr, simulated): 99.1%", ha="center", fontsize=11,
          color=GREEN, fontweight="bold")
 fig.text(0.50, 0.04, "P(Ruin < 50% capital): 21.1%", ha="center", fontsize=11,
          color=RED, fontweight="bold")
