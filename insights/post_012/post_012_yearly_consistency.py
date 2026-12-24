@@ -65,11 +65,11 @@ ax1.text(3, 100, 'Worst year', ha='center', fontsize=9, color=ACCENT)
 
 ax1.axhline(0, color=RED, ls='--', lw=1.2, alpha=0.6, zorder=2)
 ax1.set_xticks(x)
-ax1.set_xticklabels(years, fontsize=10)
+ax1.set_xticklabels([f'Block {i + 1}' for i in range(len(years))], fontsize=10)
 ax1.set_ylabel('Annual Return  (%,  1x compound)', fontsize=10)
 ax1.set_ylim(-30, 620)
 ax1.set_title('Top-Ranked Configuration — Annual Returns\n'
-              'No losing year across 2020–2025  ·  unlimited slots',
+              'No losing 365-day block (per-symbol history, not calendar years)  ·  unlimited slots',
               fontsize=11, fontweight='bold', pad=10)
 ax1.grid(axis='y', alpha=0.12, color=BG_BORDER, zorder=0)
 ax1.text(0, -22, 'Every bar ≥ +50%', fontsize=9, color=GREEN,

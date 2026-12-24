@@ -19,11 +19,12 @@ GOLD  = "#d29922"
 ORANGE = "#d29922"
 
 fig = plt.figure(figsize=(18, 9), facecolor=BG)
-fig.text(0.5, 0.955, "The Exit You Never Optimize (But Should)",
+fig.text(0.5, 0.955, "The Exit You Never Optimize",
          ha="center", fontsize=22, fontweight="bold", color=FG)
-fig.text(0.5, 0.912,
-         "101 exit combinations  ·  5 TP × 5 SL × 4 exit modes  ·  6yr Binance USDT-M  ·  50 symbols",
-         ha="center", fontsize=11, color=SUB)
+fig.text(0.5, 0.940,
+         "101 exit combinations  ·  5 TP × 5 SL × 4 exit modes  ·  6yr Binance USDT-M  ·  50 symbols\n"
+         "Backtest inflated by a 4h lookahead bug  ·  partial-exit R:R is not comparable with the other rows",
+         ha="center", va="top", fontsize=11, color=SUB)
 
 gs = gridspec.GridSpec(1, 3, figure=fig,
                        left=0.06, right=0.97, top=0.84, bottom=0.13, wspace=0.40)
@@ -34,20 +35,21 @@ ax1.set_facecolor(BG)
 
 modes      = ["Standard\n(Fixed TP/SL)", "Trail\nOnly", "Partial\n+Trail", "Partial\n+BE+Trail"]
 cells_pass = [10, 14, 25, 25]
-mode_colors = [RED, GOLD, GREEN, GREEN]
+mode_colors = [SUB, GOLD, BLUE, BLUE]
 
 bars = ax1.bar(np.arange(4), cells_pass, color=mode_colors, width=0.55, zorder=3)
 ax1.axhline(25, color=SUB, linestyle="--", linewidth=0.9, alpha=0.5)
 ax1.text(3.6, 25.5, "all 25", color=SUB, fontsize=8)
 for bar, val in zip(bars, cells_pass):
     ax1.text(bar.get_x() + bar.get_width()/2, val + 0.4,
-             f"{val}/25", ha="center", va="bottom", fontsize=11,
+             f"{val}/25" + ("*" if val == 14 else ""), ha="center", va="bottom", fontsize=11,
              color=FG, fontweight="bold")
 
 ax1.set_xticks(np.arange(4))
 ax1.set_xticklabels(modes, fontsize=9, color=SUB)
 ax1.set_ylabel("TP×SL cells with R:R ≥ 1.0  (out of 25)", color=SUB, fontsize=10)
 ax1.set_ylim(0, 30)
+ax1.text(0.02, 0.96, "* not in the source report", transform=ax1.transAxes, color=SUB, fontsize=9)
 ax1.set_title("Cells Achieving R:R ≥ 1.0", color=FG, fontsize=13, pad=8)
 ax1.tick_params(colors=SUB)
 for sp in ax1.spines.values(): sp.set_edgecolor(GRID)
@@ -85,7 +87,7 @@ ax3.set_facecolor(BG)
 names  = ["Standard\nbest", "Trail\nbest", "Partial\n+Trail best", "Partial+BE\n+Trail best"]
 rr     = [0.56, 0.75, 1.16, 1.22]
 wr     = [70.2, 63.7, 67.6, 66.7]
-p_col  = [RED, GOLD, GREEN, GREEN]
+p_col  = [SUB, GOLD, BLUE, BLUE]
 
 sc = ax3.scatter(rr, wr, c=p_col, s=200, zorder=4)
 for i, (name, r, w) in enumerate(zip(names, rr, wr)):

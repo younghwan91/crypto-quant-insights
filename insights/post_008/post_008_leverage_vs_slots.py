@@ -26,8 +26,9 @@ colors  = [SUB, BLUE, BLUE, RED, RED]
 fig = plt.figure(figsize=(16, 9), facecolor=BG)
 fig.text(0.5, 0.955, "More Leverage or More Positions?",
          ha="center", fontsize=24, fontweight="bold", color=FG)
-fig.text(0.5, 0.910, "Same target return, different risk profile  ·  VR strategy  ·  6yr Binance USDT-M  ·  50 symbols",
-         ha="center", fontsize=12, color=SUB)
+fig.text(0.5, 0.940, "Not an equal-leverage comparison: each slot uses 100% of equity, so 5×1x is up to 5x gross\n"
+         "VR strategy  ·  6yr Binance USDT-M backtest  ·  50 symbols",
+         ha="center", va="top", fontsize=12, color=SUB)
 
 gs = gridspec.GridSpec(1, 3, figure=fig,
                        left=0.07, right=0.97, top=0.83, bottom=0.14,
@@ -97,7 +98,7 @@ ax3.grid(axis="y", color=GRID, linewidth=0.6, zorder=0)
 # Legend
 from matplotlib.patches import Patch
 legend_els = [
-    Patch(facecolor=BLUE, label="Multi-slot (diversification)"),
+    Patch(facecolor=BLUE, label="Multi-slot (1x per slot)"),
     Patch(facecolor=RED,  label="Single-slot (leverage)"),
     Patch(facecolor=SUB,  label="1×1x baseline"),
 ]

@@ -61,7 +61,7 @@ for spine in ax1.spines.values():
     spine.set_edgecolor(GRID)
 ax1.grid(axis="y", color=GRID, linewidth=0.6)
 
-ax1.text(0.5, 0.88, "Adaptive wins 4 of 7 years\nbut loses badly in 2022 & 2026",
+ax1.text(0.5, 0.88, "Adaptive higher in 4 of 7 year blocks\n(blocks are not calendar-aligned)",
          ha="center", transform=ax1.transAxes, fontsize=9, color="#8b949e",
          bbox=dict(facecolor=GRID, boxstyle="round,pad=0.3"))
 
@@ -114,8 +114,6 @@ for label, x_val, y_val, col, sz in items:
     ax3.scatter([x_val], [y_val], color=col, s=sz, zorder=5, edgecolors=FG, linewidth=1.5)
     ax3.text(x_val, y_val + 0.18, label, ha="center", fontsize=11, color=col, fontweight="bold")
 
-ax3.annotate("", xy=(224, 3.1), xytext=(0, 5.8),
-             arrowprops=dict(arrowstyle="-|>", color=ACC3, lw=2))
 ax3.text(112, 4.6, "−2.7 Calmar\n−637 trades\n−53pp Ann. Return",
          ha="center", fontsize=10, color=ACC3,
          bbox=dict(facecolor=GRID, edgecolor=ACC3, boxstyle="round,pad=0.4"))
@@ -124,7 +122,7 @@ ax3.set_xlim(-40, 280)
 ax3.set_ylim(0, 8)
 ax3.set_xlabel("Number of Variants Tested", color=FG, fontsize=11)
 ax3.set_ylabel("Calmar Ratio (Portfolio)", color=FG, fontsize=11)
-ax3.set_title("Complexity vs\nRisk-Adjusted Return", color=FG, fontsize=13, fontweight="bold", pad=10)
+ax3.set_title("Calmar: Static vs Adaptive\n(metric falls with trade count)", color=FG, fontsize=13, fontweight="bold", pad=10)
 ax3.tick_params(colors=FG)
 for spine in ax3.spines.values():
     spine.set_edgecolor(GRID)

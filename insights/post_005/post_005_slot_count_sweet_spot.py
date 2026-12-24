@@ -25,7 +25,8 @@ aggr     = [155, 320, 820, 958, 1086, 1024, 1075]
 fig = plt.figure(figsize=(18, 11), facecolor=BG)
 fig.text(0.5, 0.960, "The Slot Count Sweet Spot",
          ha="center", va="center", fontsize=26, fontweight="bold", color=FG)
-fig.text(0.5, 0.915, "Calmar ratio by simultaneous position count · VR Squeeze · 6yr Binance USDT-M",
+fig.text(0.5, 0.915, "Calmar ratio by simultaneous position count · VR Squeeze · 6yr Binance USDT-M backtest\n"
+         "This metric rises with trade count, so the peak is not a validated finding",
          ha="center", va="center", fontsize=14, color="#8b949e")
 
 gs = gridspec.GridSpec(1, 3, figure=fig,
@@ -117,13 +118,6 @@ ax3.spines[:].set_color(GRID)
 for spine in ax3.spines.values():
     spine.set_edgecolor(GRID)
 ax3.grid(axis="y", color=GRID, linewidth=0.6)
-
-# annotate peak
-ax3.annotate("Peak at\n10 slots",
-             xy=(10, 1086),
-             xytext=(12.5, 1086),
-             color=GOLD, fontsize=10, fontweight="bold",
-             arrowprops=dict(arrowstyle="->", color=GOLD, lw=1.5))
 
 fig.text(0.5, 0.01,
          "Source: r39 · 132 variants · 6yr historical Binance data (backtest) · 1–15 slot sweep",

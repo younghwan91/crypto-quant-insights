@@ -33,9 +33,10 @@ horizon_mdd_p50 = [3.2, 20.8, 40.0, 73.6]  # MDD P50 %
 fig = plt.figure(figsize=(18, 10), facecolor=BG)
 fig.text(0.5, 0.955, "Monte Carlo Said I'd Have $390K. It Also Said 21% Chance of Ruin.",
          ha="center", fontsize=20, fontweight="bold", color=FG)
-fig.text(0.5, 0.910,
-         "10,000 paths · $2,000 initial · 785 trades/year · 4.73yr Binance trade pool · blended L/N=2.63",
-         ha="center", fontsize=11, color=SUB)
+fig.text(0.5, 0.940,
+         "10,000 paths · $2,000 initial · 785 trades/year · blended L/N=2.63\n"
+         "Pool: 3,713 backtest trades, not live · EV is an upper bound",
+         ha="center", va="top", fontsize=11, color=SUB)
 
 gs = gridspec.GridSpec(1, 3, figure=fig,
                        left=0.06, right=0.97, top=0.84, bottom=0.13, wspace=0.40)
@@ -115,7 +116,7 @@ ax3.legend(facecolor="#21262d", edgecolor=GRID, labelcolor=FG, fontsize=9,
            loc="upper left")
 
 # Key stats row
-fig.text(0.25, 0.04, "P(Profit after 1yr): 99.1%", ha="center", fontsize=11,
+fig.text(0.22, 0.04, "P(Profit after 1yr, simulated): 99.1%", ha="center", fontsize=11,
          color=GREEN, fontweight="bold")
 fig.text(0.50, 0.04, "P(Ruin < 50% capital): 21.1%", ha="center", fontsize=11,
          color=RED, fontweight="bold")
