@@ -22,9 +22,11 @@ Methodology and validation write-ups from [quantbox](https://github.com/younghwa
 <p align="center"><sub>7 candidates from a full-period sweep, re-scored on a calendar split: none kept 85% of its in-sample profit factor in the later half (post 011).</sub></p>
 
 > [!IMPORTANT]
-> **Audit, December 2026.** A later check of these posts against the research history found a 4h lookahead bug behind posts 001–004 (retracted), a return metric that rewards trade count behind 005, 007, 008 and 012, symbols that were not aligned in calendar time behind 005, 007, 008, 009 and 012, and numbers not found in the source in several others. Each post now opens with a retraction or correction note; see [docs/audit-2026-12.md](docs/audit-2026-12.md).
+> **Audit, December 2026.** A later check of these posts against the research history found a 4h lookahead bug behind posts 001–004 (retracted) and also 006 and 010, a return metric that rewards trade count behind 005, 007, 008 and 012, symbols that were not aligned in calendar time behind 005, 007, 008, 009 and 012, and numbers not found in the source in several others. Each post now opens with a retraction or correction note; see [docs/audit-2026-12.md](docs/audit-2026-12.md).
 
 ## The 14 lessons
+
+PF = profit factor, IS/OOS = in-sample/out-of-sample, MaxDD = maximum drawdown, Calmar = annual return / MaxDD, R:R = average win / average loss, N = number of trades.
 
 - **01** · ~~A 3-year backtest hid the crashes: MaxDD 6.7% -> 13.2% once COVID, Luna and FTX were in~~ **Retracted** → [#001](insights/post_001/post_001_3yr_vs_6yr_crash_test.md)
 - **02** · ~~Balanced R:R kept a 21-22pp breakeven margin; a 68.5% win rate sat only 6pp above it~~ **Retracted** → [#002](insights/post_002/post_002_wr_vs_rr.md)
@@ -32,7 +34,7 @@ Methodology and validation write-ups from [quantbox](https://github.com/younghwa
 - **04** · ~~20 -> 50 symbols lifted Sharpe with flat MaxDD; the 20 -> 30 step gave most of it~~ **Retracted** → [#004](insights/post_004/post_004_universe_expansion.md)
 - **05** · Calmar peaked at 10 concurrent slots, but the peak was an artifact of the metric *(Corrected)* → [#005](insights/post_005/post_005_slot_count_sweet_spot.md)
 - **06** · The best of 24 trailing-stop variants added 1.8% Calmar; looser ones cost up to 11% *(Corrected)* → [#006](insights/post_006/post_006_trailing_stop_already_good.md)
-- **07** · Regime-adaptive parameters cut trades 28% and Calmar 5.8 -> 3.1; static won *(Corrected)* → [#007](insights/post_007/post_007_dynamic_params_failed.md)
+- **07** · Regime-adaptive parameters cut trades 28% and Calmar 5.8 -> 3.1, but that metric penalizes fewer trades *(Corrected)* → [#007](insights/post_007/post_007_dynamic_params_failed.md)
 - **08** · 5 slots x 1x vs 1 slot x 5x: similar returns, MaxDD 72.9% vs 99.8% *(Corrected)* → [#008](insights/post_008/post_008_leverage_vs_slots.md)
 - **09** · 10,000 bootstrap paths: 99.1% profitable and a 73.6% median MaxDD *(Corrected)* → [#009](insights/post_009/post_009_monte_carlo_humility.md)
 - **10** · Partial + trail exits reach R:R >= 1 in 25 of 25 grid cells vs 10 of 25 for fixed TP/SL *(Corrected)* → [#010](insights/post_010/post_010_exit_mode_beats_tpsl.md)

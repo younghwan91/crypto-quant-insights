@@ -3,8 +3,10 @@
 > [!WARNING]
 > **Correction (2026-12-14):** Annual return and Calmar here come from a backtest metric that compounds every trade on full equity regardless of open slots, so fewer trades mechanically means lower Calmar. The static per-trade numbers stand; the "static won on Calmar" story does not. The simulator also did not align symbols in calendar time (each symbol's bars were counted from its own first bar), so the BTC regime and the year labels are wrong for symbols listed after February 2020. See the [audit note](../../docs/audit-2026-12.md).
 
+![Chart: I Tried Dynamic Parameters. Static Won.](post_007_dynamic_params_failed.png)
+
 **Source:** r42 · commit `03b2b6b` · 2026-03-03  
-**Script:** `research/active/r41_r50/r42_regime_adaptive_vr.py`  
+**Script (quantbox):** `research/active/r41_r45/r42_regime_adaptive.py`  
 **Verdict:** ❌ MARGINAL — not implemented
 
 ## Key Data
@@ -23,7 +25,7 @@
 
 ## Why Static Won
 - VR signal itself already regime-filters (fewer setups fire in low-vol naturally)
-- Trade count −28% → compounding advantage lost
+- Trade count −28% → lower Calmar by construction of the metric (see the note)
 - Complexity: 3 regimes × 6 params = 18 variables
 - Regime thresholds are themselves a free parameter (overfitting risk)
 

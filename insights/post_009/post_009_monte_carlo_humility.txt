@@ -26,13 +26,13 @@ P95: 90.9%
 
 The median path to that $390K involved a 73.6% drawdown somewhere along the way.
 
-Probability of profit after 1 year: 99.1%. That number is real — the edge is statistically robust (EV +0.385% per trade, 785 trades/year). But probability of experiencing a drawdown below 50% of starting capital: 21.1%.
+Probability of profit after 1 year: 99.1%. That number describes the simulated trade pool, not a proven edge (backtest EV +0.385% per trade, 785 trades/year). But probability of experiencing a drawdown below 50% of starting capital: 21.1%.
 
-One in five paths ends the year profitable but spent meaningful time below half the starting capital.
+About one in five paths fell below half the starting capital at some point.
 
 The distribution is extremely right-skewed. Mean balance was $4.65M versus median $390K — driven by a small number of paths that compound explosively. The arithmetic mean is not a useful planning number.
 
-What this simulation mostly illustrates is that compounding a high-leverage strategy creates path-dependent outcomes with wide variance. The edge exists. The trajectory to capture it is genuinely volatile.
+What this simulation mostly illustrates is that compounding a high-leverage strategy creates path-dependent outcomes with wide variance.
 
 Worth running this kind of simulation before sizing up: the upside percentiles are easy to remember. The drawdown percentiles are what you actually experience.
 
@@ -43,6 +43,8 @@ Worth running this kind of simulation before sizing up: the upside percentiles a
 
 ---
 
+
+[정정 (2026-12-14)] 거래 풀은 실거래가 아니라 백테스트 거래 3,713건입니다. 봉 단위 트레일링 청산이 PnL을 과대평가하므로 EV는 상한값이며, 엣지가 통계적으로 견고하다는 주장은 철회합니다. 종목 간 날짜가 맞지 않아 슬롯 제한에서 어떤 거래가 풀에 포함됐는지도 신뢰할 수 없습니다.
 
 몬테카를로가 $390K라고 했다. 파산 확률도 21%라고 했다.
 
@@ -70,13 +72,13 @@ P95: 90.9%
 
 $390K에 도달하는 중앙값 경로는 어딘가에서 73.6% 낙폭을 겪었다.
 
-1년 후 수익 확률: 99.1%. 진짜 수치다 — EV +0.385%/거래, 연 785회 거래의 통계적 엣지에서 나온 것이다. 그런데 자본의 50% 아래로 내려갈 확률: 21.1%.
+1년 후 수익 확률: 99.1%. 시뮬레이션한 거래 풀(백테스트 EV +0.385%/거래, 연 785회)에서 나온 값이지, 엣지가 입증됐다는 뜻은 아니다. 그런데 자본의 50% 아래로 내려갈 확률: 21.1%.
 
-5개 중 1개 경로는 수익을 내며 끝나지만 도중에 자본이 절반 이하로 내려갔다.
+약 5개 중 1개 경로는 도중에 자본이 절반 아래로 내려갔다.
 
 분포가 극도로 오른쪽으로 치우쳐 있다. 평균 잔고 $4.65M vs 중앙값 $390K — 소수의 경로가 폭발적으로 복리 성장한 결과다. 평균은 계획에 쓸 수 있는 수치가 아니다.
 
-이 시뮬레이션이 주로 보여주는 것: 고레버리지 전략을 복리로 운용하면 경로 의존적 결과가 생기고 분산이 매우 커진다. 엣지는 존재한다. 그 엣지를 취하는 여정이 실제로 험하다.
+이 시뮬레이션이 주로 보여주는 것: 고레버리지 전략을 복리로 운용하면 경로 의존적 결과가 생기고 분산이 매우 커진다.
 
 규모를 키우기 전에 이런 시뮬레이션을 돌려보는 게 좋다. 상위 퍼센타일은 기억하기 쉽다. 실제로 경험하는 건 낙폭 퍼센타일이다.
 

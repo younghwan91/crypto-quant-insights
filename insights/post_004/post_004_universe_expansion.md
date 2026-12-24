@@ -3,7 +3,8 @@
 > [!WARNING]
 > **Retracted (2026-12-14):** the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28). Apart from total return, the 40- and 50-symbol figures also do not match the source research, where max drawdown was 13.7% at 40 symbols and 9.1% at 50. The analysis was never repeated after the fix. See the [audit note](../../docs/audit-2026-12.md).
 
-**Chart:** `post_004_universe_expansion.png`
+![Chart: More Symbols, More Alpha?](post_004_universe_expansion.png)
+
 **Research base:** universe expansion sweep · commits `6eb0212` + `dab1f80` · 2026-02-19
 **Data:** 3yr Binance USDT-M · 20/30/40/50 symbols · same strategy, 2 slots
 
