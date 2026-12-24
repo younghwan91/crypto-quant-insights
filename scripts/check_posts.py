@@ -21,6 +21,10 @@ VERDICTS = {
 }
 LINK = re.compile(r'\]\(([^)\s]+)(?:\s+"[^"]*")?\)|(?:src|href|srcset)="([^"]+)"')
 
+STAMP = re.compile(r"""^[^#\n]*['"]RETRACTED['"]""", re.M)
+RANDOM = re.compile(r"^[^#\n]*(\brandom\.|\bimport random\b|\bfrom (numpy\.)?random\b|\bdefault_rng\b)", re.M)
+NOT_A_CHART = "post_001_range_compression.py"  # needs quantbox and its price cache; no post uses its output
+
 
 def check(root: pathlib.Path) -> list[str]:
     errors = []
@@ -57,9 +61,10 @@ def check(root: pathlib.Path) -> list[str]:
                 if not english.startswith(txt_note) or not korean.lstrip().startswith(f"[{ko}"):
                     errors.append(f"{files['.txt'].relative_to(root)}: English and Korean halves should "
                                   f"start with '{txt_note}' and '[{ko}'")
-            if (verdicts[num] == "Retracted" and files[".py"].exists()
-                    and "'RETRACTED'" not in files[".py"].read_text(encoding="utf-8")):
-                errors.append(f"{files['.py'].relative_to(root)}: chart is not stamped RETRACTED")
+        if verdicts[num] == "Retracted":
+            errors += [f"{py.relative_to(root)}: chart is not stamped RETRACTED"
+                       for py in folder.glob("*.py") if py.name != NOT_A_CHART
+                       and not STAMP.search(py.read_text(encoding="utf-8"))]
         if not list(folder.glob("*.md")):
             errors.append(f"missing write-up in {folder.relative_to(root)}")
         for (name, lines), word in zip(readmes.items(), (en, ko)):
@@ -69,7 +74,7 @@ def check(root: pathlib.Path) -> list[str]:
                 errors.append(f"{name}: post {num} should be marked '{word}' in the list and the table")
 
     for py in root.glob("insights/**/*.py"):
-        if re.search(r"\brandom\b", py.read_text(encoding="utf-8")):
+        if RANDOM.search(py.read_text(encoding="utf-8")):
             errors.append(f"{py.relative_to(root)}: uses random numbers; plot sourced values")
     return errors
 

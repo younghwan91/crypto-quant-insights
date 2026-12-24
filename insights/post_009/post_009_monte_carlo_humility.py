@@ -20,13 +20,11 @@ GOLD  = "#d29922"
 # Data from r46
 pct_labels = ["P1", "P5", "P10", "P25", "P50", "P75", "P90", "P95", "P99"]
 balances   = [2184, 9032, 20280, 83181, 390471, 1828848, 7151000, 15520185, 71821298]
-returns_pct = [9, 352, 914, 4059, 19424, 91342, 357450, 775909, 3590965]
 
 dd_pct_labels = ["P5", "P25", "P50", "P75", "P95"]
 dd_values     = [56.9, 66.3, 73.6, 81.2, 90.9]
 
 horizon_labels  = ["1 Day", "1 Week", "1 Month", "1 Year"]
-horizon_p50_ret = [0.2, 9.4, 54.0, 19424]   # return %
 horizon_prob    = [50.2, 61.4, 74.5, 99.1]  # P(profit) %
 horizon_mdd_p50 = [3.2, 20.8, 40.0, 73.6]  # MDD P50 %
 

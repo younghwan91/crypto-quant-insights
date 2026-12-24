@@ -4,7 +4,7 @@ Quant Insight #003 — The Long Bias That Stopped Working
 Research base: direction asymmetry analysis (2026-02-21), commit 614a449
 Data: 6yr USDT-M futures, 50 symbols, 17,165 trades
 
-Key finding: Long positions had +25% EV advantage in 2020-21.
+Key finding: Long positions had a +1.84pp EV advantage in 2020-21.
 By 2025-26 that advantage fully reversed — shorts now outperform.
 """
 from pathlib import Path

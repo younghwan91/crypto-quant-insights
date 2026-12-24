@@ -46,8 +46,6 @@ variants = [
 
 labels = [v[0] for v in variants]
 calmars = [v[1] for v in variants]
-is_base = [v[3] for v in variants]
-is_best = [v[4] for v in variants]
 
 fig = plt.figure(figsize=(18, 11), facecolor=BG)
 fig.text(0.5, 0.960, "Your Trailing Stop Is Probably Already Good Enough",
@@ -65,15 +63,6 @@ ax1 = fig.add_subplot(gs[0:2])
 ax1.set_facecolor(BG)
 
 y = np.arange(len(variants))
-bar_colors = []
-for base, best in zip(is_base, is_best):
-    if best:
-        bar_colors.append(ACC2)
-    elif base:
-        bar_colors.append(GOLD)
-    else:
-        bar_colors.append(ACC1)
-
 # color zero-effect variants gray
 zero_effect = {"E-SU30", "F-SU50", "G-SU50E", "S-MH4", "T-MH5", "M-VwF5", "N-VwF3"}
 bar_colors = []
