@@ -1,8 +1,8 @@
-[CORRECTION (2026-12-14)] the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28), which inflated win rate and PF for every variant; the grid was never re-run after the fix. The PF distribution panel in the chart was drawn from random numbers for illustration, not from the research data.
+[CORRECTION (2026-12-14)] the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28), which inflated win rate and PF for every variant; the grid was never re-run after the fix. The PF panel in the chart now shows the best variant per mode from the source; earlier versions drew it from random numbers. The partial-exit rows' win rate and R:R would imply a PF near 2.4 if both were per trade, against the 1.33 reported, so their R:R is not comparable with the single-exit rows and "25 of 25" is not evidence of a better exit.
 
 The Exit You Never Optimize (But Should)
 
-We ran 101 exit combinations across 6 years of Binance data. The TP/SL level barely moved the profit factor. The exit structure moved it a lot.
+We ran 101 exit combinations across 6 years of Binance data. The TP/SL level barely moved the profit factor. The exit structure moved R:R a lot.
 
 The test swept 5 take-profit levels × 5 stop-loss levels across 4 exit modes. That's 100 combinations plus a production baseline.
 
@@ -32,7 +32,7 @@ One more thing worth noting: extending max hold time had zero effect. None of th
 
 최적화 안 하고 있는 청산 방식
 
-바이낸스 데이터 6년으로 청산 조합 101개를 돌렸다. TP/SL 수준은 수익 팩터를 거의 안 움직였다. 청산 구조가 훨씬 많이 움직였다.
+바이낸스 데이터 6년으로 청산 조합 101개를 돌렸다. TP/SL 수준은 수익 팩터를 거의 안 움직였다. 청산 구조는 R:R을 크게 움직였다.
 
 TP 5단계 × SL 5단계 × 청산 방식 4가지를 스윕했다. 25개 TP/SL 격자 × 4가지 구조 = 100개 + 기준선 1개.
 

@@ -1,4 +1,4 @@
-[CORRECTION (2026-12-14)] The 14.7%, 31 bp, 4.1% / $123 and PF 1.41 aggregates are not in the source research (r65), and the return histogram is synthetic. What r65 measured: re-simulating the momentum sleeve (4,343 trades, 62% trail exits) with bar-close trail exits took PF from 1.975 to 1.025. The single-trade +$125 / −$33 example stands.
+[CORRECTION (2026-12-14)] Earlier versions quoted 14.7%, 31 bp, 4.1% / $123 and PF 1.41 aggregates that are not in the source research (r65) and showed a synthetic gap histogram; both are removed. What r65 measured: re-simulating the momentum sleeve (4,343 trades, 62% trail exits) with bar-close trail exits took PF from 1.975 to 1.025. The single-trade +$125 / −$33 example stands.
 
 The Backtest Said +$125. Live Trading Delivered -$33. Same Signal, Same Bar.
 
@@ -14,13 +14,13 @@ The mechanism is exact: the backtest assumes exit at the trailing stop trigger p
 
 Both systems detected the same threshold breach. The backtest model assumed intrabar execution. The live system executed at bar close. In a normal bar, that difference is small — the close is near the high, and the gap is a few basis points. In a spike-and-reverse bar, the gap reaches $158 per slot.
 
-We measured this across 6 years and 10,791 directional trades. Among trades that hit the trailing profit threshold (approximately 14.7% of all trades), the average backtest-to-live execution gap was 31bp per trade. In the top 5% of spike-and-reverse bars — the kind where this matters most — the gap averaged 4.1% in price terms, or roughly $123 per slot at 30x leverage.
+We measured this across 6 years on the momentum sleeve: 4,343 trades, 62% of them closed by the trailing stop.
 
-The aggregate effect: the backtest's profit factor of 1.99 was modeled on intrabar execution. A bar-close execution model, which reflects what actually happens in live trading, produces a profit factor of 1.41 for those trailing-exit trades specifically. That 29% reduction is concentrated in 14.7% of positions — the runners. The rest of the portfolio (positions that hit fixed stops or time limits) is unaffected.
+The aggregate effect: with intrabar execution the sleeve's profit factor was 1.975. Re-simulating the same trades with bar-close exits, which is how the live system fills, gives 1.025. That is a 48% reduction, to roughly break-even.
 
 This isn't a bug in either system. It's a modeling assumption that's correct for the backtest's purpose and incorrect as a live trading prediction. Making the assumption explicit is the necessary step — not correcting one system, but labeling what each number represents.
 
-60 USDT-M perpetuals · 6yr historical Binance data (backtest) · 10,791 directional trades · Trail exit analysis · Intrabar vs. bar-close execution model
+60 USDT-M perpetuals · 6yr historical Binance data (backtest) · Momentum sleeve, 4,343 trades · Trail exit analysis · Intrabar vs. bar-close execution model
 
 #AlgoTrading #QuantFinance #Backtesting #CryptoTrading #RiskManagement
 
@@ -42,10 +42,10 @@ This isn't a bug in either system. It's a modeling assumption that's correct for
 
 두 시스템 모두 같은 임계값 터치를 감지했다. 백테스트는 봉 내 실행을 가정했고, 라이브는 봉 클로즈에서 실행했다. 정상적인 봉에서는 그 차이가 작다 — 종가가 고가에 가깝고 갭은 몇 bp다. 급등 후 급락 봉에서는 슬롯당 $158가 된다.
 
-6년 10,791건의 방향성 거래를 전수 측정했다. 트레일링 수익 임계값에 도달한 거래(전체의 약 14.7%)에서 평균 백테스트-라이브 실행 갭은 거래당 31bp였다. 급등 후 급락 봉 상위 5%에서 가격 기준 평균 4.1%, 30배 레버리지 기준 슬롯당 약 $123이었다.
+6년치 모멘텀 전략 거래 4,343건으로 측정했다. 이 중 62%가 트레일링 스탑으로 청산됐다.
 
-합산 효과: 백테스트 PF 1.99는 봉 내 실행 모델 기반이다. 봉 클로즈 실행 모델로 바꾸면 트레일 청산 거래에 한정해 PF 1.41이 나온다. 29% 하락이 전체 포지션의 14.7%에 집중된다. 나머지 포트폴리오(고정 손절, 시간 초과)는 영향 없다.
+합산 효과: 봉 내 실행 모델에서 PF는 1.975였다. 같은 거래를 라이브 체결 방식인 봉 클로즈 청산으로 다시 계산하면 1.025다. 48% 하락해 거의 손익분기 수준이다.
 
 어느 시스템의 버그도 아니다. 백테스트 목적에는 맞고 라이브 예측으로는 틀린 모델링 가정이다. 가정을 명시하는 것이 필요한 단계다 — 한 시스템을 고치는 것이 아니라, 각 숫자가 무엇을 의미하는지 레이블을 붙이는 것.
 
-바이낸스 USDT-M 선물 60종목 · 6년 과거 데이터 백테스트 · 방향성 거래 10,791건 · 트레일 청산 분석 · 봉 내 실행 vs 봉 클로즈 실행 모델
+바이낸스 USDT-M 선물 60종목 · 6년 과거 데이터 백테스트 · 모멘텀 전략 거래 4,343건 · 트레일 청산 분석 · 봉 내 실행 vs 봉 클로즈 실행 모델

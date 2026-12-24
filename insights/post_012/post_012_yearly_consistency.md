@@ -1,31 +1,30 @@
 # Quant Insight #012 — 132 Configs Tested. Only 1 Was Profitable Every Single Year.
 
 > [!WARNING]
-> **Correction (2026-12-14):** The headline is wrong. The r39 filter was PF > 1.0, N > 1,000 and at most one losing year: 68 of 132 configs passed it, and several (including the top-ranked one) had no losing year, not just one. Some yearly values in the chart were hard-coded rather than taken from the source. Calmar here also uses the compounding metric described in post 005's correction. See the [audit note](../../docs/audit-2026-12.md).
+> **Correction (2026-12-14):** The headline is wrong. The r39 filter was PF > 1.0, N > 1,000 and at most one losing year: 68 of 132 configs passed it, and several (including the top-ranked one) had no losing year, not just one. The chart and text now use the source values; earlier versions had hard-coded returns for 2021, 2022, 2024 and 2025 and yearly drawdowns with no source. Calmar here also uses the compounding metric described in post 005's correction. See the [audit note](../../docs/audit-2026-12.md).
 
 **Chart:** `post_012_yearly_consistency.png`  
 **Research base:** 132 parameter configurations · 6yr yearly screening  
-**Data:** 6yr Binance USDT-M · 60 symbols · 2020-2025 · zero-losing-year criterion
+**Data:** 6yr Binance USDT-M · 60 symbols · 2020-2025 · at most one losing year
 
 ---
 
 ## Key Finding
 
-132 configurations screened with three filters: PF > 1.0, trade count > 1,000, and no losing years across all 6.
+132 configurations screened with three filters: PF > 1.0, trade count > 1,000, and at most one losing year out of 6.
 
 | Filter | Passed |
 |--------|--------|
-| PF > 1.0 + N > 1,000 | 68 / 132 |
-| + Zero losing years | **1 / 132** |
+| PF > 1.0, N > 1,000, at most 1 losing year | **68 / 132** |
 
-The single surviving configuration:
+The top-ranked configuration, one of several with no losing year:
 
 | Metric | Value |
 |--------|-------|
 | Worst year | 2023: **+50.1%** |
 | Best year | 2020: **+517.9%** |
-| Max intra-year DD | < 32.4% (every year) |
-| 6yr Calmar | **5.8** |
+| Full-period max DD | 32.4% (10 slots) |
+| 6yr Calmar | **5.8** (10 slots) |
 
 ---
 
@@ -34,7 +33,7 @@ The single surviving configuration:
 **2022**: Luna + FTX — sharp drawdowns testing risk controls  
 **2023**: Low-momentum environment — edge had to survive without bull market tailwind
 
-Configurations that relied on 2021 trending conditions typically failed 2023. The yearly constraint eliminates strategies that look good because they happened to catch one exceptional year.
+The yearly constraint limits strategies that look good because they happened to catch one exceptional year.
 
 ---
 
@@ -53,4 +52,4 @@ See `post_012_yearly_consistency.txt`
 
 ---
 
-*60 USDT-M perpetuals · 6yr historical Binance data (backtest) · 132 configurations · Zero-losing-year criterion · 2020-2025*
+*60 USDT-M perpetuals · 6yr historical Binance data (backtest) · 132 configurations · at most one losing year · 2020-2025*

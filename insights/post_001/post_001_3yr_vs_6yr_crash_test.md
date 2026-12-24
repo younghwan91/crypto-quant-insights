@@ -58,7 +58,7 @@ If your backtest window doesn't include at least one major crash regime, you're 
 → Test through crashes. Not around them.
 
 ---
-*50 USDT-M perpetuals · 6yr live data · 19 variants · COVID / Luna / FTX included*
+*50 USDT-M perpetuals · 6yr historical Binance data (backtest) · 19 variants · COVID / Luna / FTX included*
 
 #AlgoTrading #QuantFinance #CryptoTrading #Backtesting #RiskManagement
 
