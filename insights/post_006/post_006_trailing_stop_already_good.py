@@ -63,8 +63,8 @@ ax1 = fig.add_subplot(gs[0:2])
 ax1.set_facecolor(BG)
 
 y = np.arange(len(variants))
-# color zero-effect variants gray
-zero_effect = {"E-SU30", "F-SU50", "G-SU50E", "S-MH4", "T-MH5", "M-VwF5", "N-VwF3"}
+# gray: Calmar unchanged (O-PcSt and M-VwF5 differ slightly in return and trade count)
+zero_effect = {"E-SU30", "F-SU50", "G-SU50E", "S-MH4", "T-MH5", "M-VwF5", "N-VwF3", "O-PcSt"}
 bar_colors = []
 for v in variants:
     if v[0] in zero_effect:
@@ -99,7 +99,7 @@ legend_elements = [
     Patch(color=ACC2, label="Best (B-T07 tighter trail)"),
     Patch(color=GOLD, label="Baseline"),
     Patch(color=ACC1, label="Other variants"),
-    Patch(color=GRAY, label="Zero effect (same as baseline)"),
+    Patch(color=GRAY, label="Same Calmar as baseline"),
 ]
 ax1.legend(handles=legend_elements, facecolor=GRID, edgecolor=GRID,
            labelcolor=FG, fontsize=9, loc="upper right")
