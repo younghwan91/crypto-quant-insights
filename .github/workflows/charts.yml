@@ -12,18 +12,17 @@ jobs:
   reproduce:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Check that posts, READMEs and the audit page agree
         run: python scripts/check_posts.py
-      - run: pip install matplotlib numpy
-      - name: Re-run every chart script that needs only matplotlib and numpy
+      # Pinned: this is a finished archive, so a new release must not break its checks.
+      - run: pip install matplotlib==3.11.2 numpy==2.5.5
+      - name: Re-run every chart script
         env:
           MPLBACKEND: Agg
+        # post_001_range_compression.py needs quantbox and its price cache, and no post uses its chart.
         run: |
-          for f in insights/post_*/*.py; do
-            if grep -q quantbox "$f"; then echo "skip $f (needs quantbox)"; continue; fi
-            echo "run $f"; python "$f"
-          done
+          ls insights/post_*/*.py | grep -v /post_001_range_compression.py | xargs -t -P 4 -n 1 python

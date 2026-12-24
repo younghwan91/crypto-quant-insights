@@ -2,7 +2,7 @@
 
     python scripts/check_posts.py [repo root]
 
-- every relative link and image in the Markdown files points at an existing file
+- every relative inline link and image in the Markdown files points at an existing file
 - every post has .md, .txt, .py and .png, and its .md and .txt open with the audit page's verdict
 - both READMEs show that verdict in the lesson list and in the posts table
 - chart scripts of retracted posts stamp the image, and no chart script plots random numbers
@@ -18,7 +18,7 @@ VERDICTS = {
     "Retracted": ("> **Retracted", "[RETRACTED", "Retracted", "철회"),
     "Corrected": ("> **Correction", "[CORRECTION", "Corrected", "정정"),
 }
-LINK = re.compile(r'\]\(([^)\s]+)\)|(?:src|href|srcset)="([^"]+)"')
+LINK = re.compile(r'\]\(([^)\s]+)(?:\s+"[^"]*")?\)|(?:src|href|srcset)="([^"]+)"')
 
 
 def check(root: pathlib.Path) -> list[str]:
@@ -39,7 +39,10 @@ def check(root: pathlib.Path) -> list[str]:
     readmes = {name: (root / name).read_text(encoding="utf-8").splitlines()
                for name in ("README.md", "README.ko.md")}
     for num in posts:
-        if verdicts.get(num) not in VERDICTS:
+        if num not in verdicts:
+            continue  # reported above
+        if verdicts[num] not in VERDICTS:
+            errors.append(f"audit page: post {num} has unknown verdict '{verdicts[num]}'")
             continue
         md_note, txt_note, en, ko = VERDICTS[verdicts[num]]
         folder = root / f"insights/post_{num}"

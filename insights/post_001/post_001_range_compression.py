@@ -6,11 +6,15 @@ Quant Insight #001 — Range Compression Window vs Breakout Quality
 Data: 6yr, 45 USDT-M futures symbols, 15m bars
 Strategy: Range Compression Breakout (RCB) — same SL=1%, trail-only exit
 Key finding: Longer consolidation = dramatically higher edge
+
+Not runnable from this repository: it needs pandas, quantbox and quantbox's price cache
+under data/cache_extended. No post uses its chart, the result was not part of the
+December 2026 audit, and CI skips it.
 """
 import sys, numpy as np, pandas as pd, matplotlib.pyplot as plt, matplotlib.patches as mpatches
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from quantbox.strategy.vol_straddle.config import VolStraddleConfig
@@ -171,7 +175,7 @@ fig.text(0.5, -0.03,
     ha='center', fontsize=11, color='#8b949e', style='italic')
 
 plt.tight_layout(pad=2.0)
-out = ROOT / "insights" / "post_001_range_compression.png"
+out = Path(__file__).with_suffix(".png")
 plt.savefig(out, dpi=150, bbox_inches='tight', facecolor=fig.get_facecolor())
 print(f"\nSaved: {out}")
 plt.close()
