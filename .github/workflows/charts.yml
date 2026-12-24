@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check that posts, READMEs and the audit page agree
+        run: python scripts/check_posts.py
       - run: pip install matplotlib numpy
       - name: Re-run every chart script that needs only matplotlib and numpy
         env:
