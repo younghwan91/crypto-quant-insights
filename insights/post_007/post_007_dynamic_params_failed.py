@@ -122,7 +122,7 @@ ax3.set_xlim(-40, 280)
 ax3.set_ylim(0, 8)
 ax3.set_xlabel("Number of Variants Tested", color=FG, fontsize=11)
 ax3.set_ylabel("Calmar Ratio (Portfolio)", color=FG, fontsize=11)
-ax3.set_title("Calmar: Static vs Adaptive\n(metric falls with trade count)", color=FG, fontsize=13, fontweight="bold", pad=10)
+ax3.set_title("Calmar: Static vs Adaptive\n(metric rises with trade count)", color=FG, fontsize=13, fontweight="bold", pad=10)
 ax3.tick_params(colors=FG)
 for spine in ax3.spines.values():
     spine.set_edgecolor(GRID)

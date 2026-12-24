@@ -27,4 +27,8 @@ jobs:
         run: |
           ls insights/post_*/*.py | grep -v /post_001_range_compression.py | xargs -t -P 4 -n 1 python
       - name: Check that the committed images match their scripts
-        run: git diff --stat --exit-code -- insights
+        run: |
+          git diff --stat --exit-code -- insights || {
+            echo "::error::Committed images differ from their scripts. Redraw with matplotlib==3.11.2 and numpy==2.5.5, then commit the PNGs."
+            exit 1
+          }

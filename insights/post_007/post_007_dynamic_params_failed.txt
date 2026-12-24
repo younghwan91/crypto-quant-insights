@@ -22,7 +22,7 @@ The underlying reason seems to be that the signal itself already performs a form
 
 The complexity cost is also real: 3 regimes × 6 parameters = 18 variables to monitor, with regime thresholds that are themselves a free parameter.
 
-Static params held a Calmar of 5.8 across all six years without a losing year. That kind of consistency is harder to improve than it looks.
+Static params had a Calmar of 5.8 over the full period, but neither that metric nor the year labels support a conclusion about consistency.
 
 224 variants (Low/Mid/High vol sweep) · 6yr historical Binance data (backtest) · 50 USDT-M perpetuals
 
@@ -56,6 +56,6 @@ Calmar 비율: 5.8 → 3.1
 
 복잡성 비용도 실재한다: 레짐 3개 × 파라미터 6개 = 18개 변수를 모니터링해야 하고, 레짐 임계값 자체도 또 다른 자유 파라미터다.
 
-정적 파라미터는 손실 연도 없이 6년 전체 Calmar 5.8을 유지했다. 그런 일관성을 개선하기가 보기보다 어렵다.
+정적 파라미터의 전체 기간 Calmar는 5.8이었지만, 이 지표와 연도 구분으로는 일관성을 판단할 수 없다.
 
 224개 변형(저/중/고 변동성 스윕) · 6년 과거 데이터 백테스트 · 바이낸스 USDT-M 선물 50종목

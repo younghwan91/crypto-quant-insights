@@ -84,7 +84,7 @@ ax3 = fig.add_subplot(gs[2])
 ax3.set_facecolor(BG)
 
 # Best representative per mode (from r7 data)
-names  = ["Standard\nbest", "Trail\nbest", "Partial\n+Trail best", "Partial+BE\n+Trail best"]
+names  = ["Standard\nbest", "Trail\nbest", "Partial\n+Trail best", "Partial+BE+Trail\n(r7 champion)"]
 rr     = [0.56, 0.75, 1.16, 1.22]
 wr     = [70.2, 63.7, 67.6, 66.7]
 p_col  = [SUB, GOLD, BLUE, BLUE]
