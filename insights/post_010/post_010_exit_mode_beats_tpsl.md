@@ -1,7 +1,7 @@
 # Post 010 — The Exit You Never Optimize
 
 > [!WARNING]
-> **Correction (2026-12-14):** the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28), which inflated win rate and PF for every variant; the grid was never re-run after the fix. The PF distribution panel in the chart was drawn from random numbers for illustration, not from the research data. See the [audit note](../../docs/audit-2026-12.md).
+> **Correction (2026-12-14):** the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28), which inflated win rate and PF for every variant; the grid was never re-run after the fix. The PF panel in the chart now shows the best variant per mode from the source; earlier versions drew it from random numbers. The partial-exit rows' win rate and R:R would imply a PF near 2.4 if both were per trade, against the 1.33 reported, so their R:R is not comparable with the single-exit rows and "25 of 25" is not evidence of a better exit. The Trail-only 14/25 count is not in the source report. See the [audit note](../../docs/audit-2026-12.md).
 
 ## Research Source
 `docs/backtest_results/202602/20260220_bdd85f0_alpha_search_r7_exit_grid_sweep.md`
@@ -18,7 +18,6 @@
 
 ### PF Stability
 - PF range across all 101 variants: 1.23–1.35
-- Standard deviation of PF: ~0.03 (remarkably stable)
 - Conclusion: the edge is structural, not a function of TP/SL tuning
 
 ### Best per exit mode (representative)

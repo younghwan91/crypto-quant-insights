@@ -1,4 +1,4 @@
-[CORRECTION (2026-12-14)] The trade pool is a backtest (3,713 simulated trades), not live trades. Its trailing exits were simulated on bars, which a later quantbox check (2026-08) showed overstates trailing-stop PnL, so the EV is an upper bound. The claim that the edge is statistically robust is withdrawn.
+[CORRECTION (2026-12-14)] The trade pool is a backtest (3,713 simulated trades), not live trades. Its trailing exits were simulated on bars, which a later quantbox check (2026-08) showed overstates trailing-stop PnL, so the EV is an upper bound. The claim that the edge is statistically robust is withdrawn. The simulator also did not align symbols in calendar time (each symbol's bars were counted from its own first bar), so which trades were accepted into the pool under the slot limit is not reliable.
 
 Monte Carlo Said I'd Have $390K. It Also Said 21% Chance of Ruin.
 

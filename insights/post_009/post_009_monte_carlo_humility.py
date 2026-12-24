@@ -90,7 +90,7 @@ ax2.tick_params(colors=SUB)
 for sp in ax2.spines.values(): sp.set_edgecolor(GRID)
 ax2.yaxis.set_tick_params(labelcolor=SUB)
 ax2.grid(axis="y", color=GRID, linewidth=0.6, zorder=0)
-ax2.text(2, 76, "Median path\ndrawdown: 73.6%", ha="center", fontsize=8.5, color=RED,
+ax2.text(1, 88, "Median path\ndrawdown: 73.6%", ha="center", fontsize=8.5, color=RED,
          bbox=dict(boxstyle="round,pad=0.3", facecolor="#21262d", edgecolor=RED, alpha=0.85))
 
 # ── Panel 3: Horizon Risk Summary ────────────────────────────────────────
@@ -119,7 +119,7 @@ fig.text(0.25, 0.04, "P(Profit after 1yr): 99.1%", ha="center", fontsize=11,
          color=GREEN, fontweight="bold")
 fig.text(0.50, 0.04, "P(Ruin < 50% capital): 21.1%", ha="center", fontsize=11,
          color=RED, fontweight="bold")
-fig.text(0.75, 0.04, "Mean $4.65M  vs  Median $390K", ha="center", fontsize=11,
+fig.text(0.75, 0.04, r"Mean \$4.65M  vs  Median \$390K", ha="center", fontsize=11,
          color=GOLD, fontweight="bold")
 
 fig.savefig(OUT, dpi=150, bbox_inches="tight", facecolor=BG)

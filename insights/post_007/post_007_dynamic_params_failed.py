@@ -84,7 +84,9 @@ bars_a2 = ax2.barh(y_pos - w2/2, adp_norm, height=w2, color=ACC2, alpha=0.70, la
 # label actual values
 for i, (bb, ba) in enumerate(zip(bl_vals, adp_vals)):
     ax2.text(bl_norm[i] + 1, y_pos[i] + w2/2, f"{bb}", va="center", fontsize=9, color=FG)
-    adp_col = ACC2 if adp_norm[i] >= bl_norm[i] else ACC3
+    # lower is better for drawdown, higher for everything else
+    better = adp_vals[i] <= bl_vals[i] if "DD" in metrics_labels[i] else adp_vals[i] >= bl_vals[i]
+    adp_col = ACC2 if better else ACC3
     ax2.text(adp_norm[i] + 1, y_pos[i] - w2/2, f"{ba}", va="center", fontsize=9, color=adp_col)
 
 ax2.set_xlim(0, 135)

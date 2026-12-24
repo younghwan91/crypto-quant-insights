@@ -54,46 +54,28 @@ for sp in ax1.spines.values(): sp.set_edgecolor(GRID)
 ax1.yaxis.set_tick_params(labelcolor=SUB)
 ax1.grid(axis="y", color=GRID, linewidth=0.6, zorder=0)
 
-# ── Panel 2: PF stability across 101 variants ────────────────────────────
+# ── Panel 2: PF of the best variant per exit mode (r7) ───────────────────
 ax2 = fig.add_subplot(gs[1])
 ax2.set_facecolor(BG)
 
-# Approximate PF distribution across 101 variants (grouped by mode)
-np.random.seed(42)
-std_pf  = np.random.uniform(1.23, 1.35, 25)
-trl_pf  = np.random.uniform(1.25, 1.35, 25)
-pt_pf   = np.random.uniform(1.28, 1.35, 25)
-pbt_pf  = np.random.uniform(1.29, 1.35, 25)
-
-positions = [1, 2, 3, 4]
-all_data  = [std_pf, trl_pf, pt_pf, pbt_pf]
-bp = ax2.boxplot(all_data, positions=positions, widths=0.5,
-                 patch_artist=True, zorder=3,
-                 medianprops=dict(color=GOLD, linewidth=2),
-                 whiskerprops=dict(color=SUB),
-                 capprops=dict(color=SUB),
-                 flierprops=dict(markerfacecolor=SUB, markersize=3))
-mode_colors2 = [RED, GOLD, GREEN, GREEN]
-for patch, col in zip(bp["boxes"], mode_colors2):
-    patch.set_facecolor(col)
-    patch.set_alpha(0.4)
-
-ax2.set_xticks(positions)
-ax2.set_xticklabels(["Standard", "Trail", "Partial\n+Trail", "Partial\n+BE+Trail"],
-                    fontsize=9, color=SUB)
+best_pf = [1.35, 1.34, 1.33, 1.33]   # T38_S100_Std, T38_S100_Trl, T62_S100_PT, T62_S79_PBT
+ax2.axhspan(1.23, 1.35, color=BLUE, alpha=0.12, zorder=1)
+ax2.scatter(np.arange(4), best_pf, c=mode_colors, s=160, zorder=4)
+for i, val in enumerate(best_pf):
+    ax2.text(i, val + 0.012, f"{val:.2f}", ha="center", va="bottom", fontsize=11,
+             color=FG, fontweight="bold")
+ax2.text(1.5, 1.29, "PF range over all 101 variants: 1.23–1.35", ha="center", va="center",
+         fontsize=9.5, color=BLUE)
+ax2.set_xticks(np.arange(4))
+ax2.set_xticklabels(modes, fontsize=9, color=SUB)
+ax2.set_xlim(-0.5, 3.5)
 ax2.set_ylabel("Profit Factor", color=SUB, fontsize=10)
 ax2.set_ylim(1.18, 1.42)
-ax2.set_title("PF Across All 25 TP/SL Combos\n(per exit mode)", color=FG, fontsize=12, pad=8)
+ax2.set_title("PF of the Best Variant\n(per exit mode)", color=FG, fontsize=12, pad=8)
 ax2.tick_params(colors=SUB)
 for sp in ax2.spines.values(): sp.set_edgecolor(GRID)
 ax2.yaxis.set_tick_params(labelcolor=SUB)
 ax2.grid(axis="y", color=GRID, linewidth=0.6, zorder=0)
-
-ax2.annotate("PF range: 1.23–1.35\nacross all 101 variants\n(edge is structural)",
-             xy=(2.5, 1.26), xytext=(3.2, 1.21),
-             fontsize=8.5, color=BLUE,
-             arrowprops=dict(arrowstyle="->", color=BLUE, lw=1.0),
-             bbox=dict(boxstyle="round,pad=0.3", facecolor="#21262d", edgecolor=BLUE, alpha=0.9))
 
 # ── Panel 3: R:R vs WR for 4 best-in-class exits ─────────────────────────
 ax3 = fig.add_subplot(gs[2])

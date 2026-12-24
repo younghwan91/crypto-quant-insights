@@ -1,8 +1,8 @@
-[CORRECTION (2026-12-14)] the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28), which inflated win rate and PF for every variant; the grid was never re-run after the fix. The PF distribution panel in the chart was drawn from random numbers for illustration, not from the research data.
+[CORRECTION (2026-12-14)] the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28), which inflated win rate and PF for every variant; the grid was never re-run after the fix. The PF panel in the chart now shows the best variant per mode from the source; earlier versions drew it from random numbers. The partial-exit rows' win rate and R:R would imply a PF near 2.4 if both were per trade, against the 1.33 reported, so their R:R is not comparable with the single-exit rows and "25 of 25" is not evidence of a better exit. The Trail-only 14/25 count is not in the source report.
 
 The Exit You Never Optimize (But Should)
 
-We ran 101 exit combinations across 6 years of Binance data. The TP/SL level barely moved the profit factor. The exit structure moved it a lot.
+We ran 101 exit combinations across 6 years of Binance data. The TP/SL level barely moved the profit factor. The exit structure moved R:R a lot.
 
 The test swept 5 take-profit levels × 5 stop-loss levels across 4 exit modes. That's 100 combinations plus a production baseline.
 
@@ -14,13 +14,11 @@ Standard exit mode (fixed TP/SL): R:R ≥ 1.0 in 10 out of 25 TP/SL combinations
 
 Partial exit with trail (TP1 + trailing runner): R:R ≥ 1.0 in 25 out of 25 combinations. Every single cell.
 
-The partial structure locks in a portion of profit at TP1, moves the stop to breakeven, then lets the remainder trail. This changes the loss side fundamentally: positions that hit TP1 can no longer become full losses. The R:R improvement comes from cutting the left tail, not from extending the right tail.
+The partial structure locks in a portion of profit at TP1, then lets the remainder trail; one of the two partial modes also moves the stop to breakeven. Against the production exit, the best partial variant had both larger average wins (+4.31% → +6.11%) and smaller average losses (7.18% → 5.02%).
 
 This also means TP/SL tuning within the partial mode is low-impact. In standard mode, the exact TP level matters — it determines whether you're above or below the R:R = 1.0 line. In partial mode, you're above that line everywhere.
 
 The structural finding: the choice of exit mode had more influence on R:R outcomes than any specific TP or SL value. Optimizing TP/SL levels while keeping a standard exit structure is working on the smaller variable.
-
-One more thing worth noting: extending max hold time had zero effect. None of the positions were hitting the time limit — they were all exiting naturally through the trail. Adding more time to a mechanism that's already not being used changes nothing.
 
 50 USDT-M perpetuals · 6yr historical Binance data (backtest) · 101 exit combinations · 5 TP × 5 SL × 4 exit modes
 
@@ -32,7 +30,7 @@ One more thing worth noting: extending max hold time had zero effect. None of th
 
 최적화 안 하고 있는 청산 방식
 
-바이낸스 데이터 6년으로 청산 조합 101개를 돌렸다. TP/SL 수준은 수익 팩터를 거의 안 움직였다. 청산 구조가 훨씬 많이 움직였다.
+바이낸스 데이터 6년으로 청산 조합 101개를 돌렸다. TP/SL 수준은 수익 팩터를 거의 안 움직였다. 청산 구조는 R:R을 크게 움직였다.
 
 TP 5단계 × SL 5단계 × 청산 방식 4가지를 스윕했다. 25개 TP/SL 격자 × 4가지 구조 = 100개 + 기준선 1개.
 
@@ -44,12 +42,10 @@ TP 5단계 × SL 5단계 × 청산 방식 4가지를 스윕했다. 25개 TP/SL �
 
 부분 청산 + 트레일(TP1에서 일부 청산, 나머지 트레일): 25개 격자 전부에서 R:R ≥ 1.0 달성.
 
-왜 이렇게 되냐면 — TP1에서 일부를 확정하고 스탑을 손익분기점으로 옮기면, 그 이후 손실이 구조적으로 줄어든다. R:R 개선이 수익 오른쪽 꼬리를 늘려서가 아니라, 손실 왼쪽 꼬리를 잘라내서 발생한다.
+부분 청산은 TP1에서 일부를 확정하고 나머지를 트레일한다. 두 방식 중 하나는 스탑도 손익분기점으로 옮긴다. 기존 프로덕션 청산과 비교하면 최고 변형은 평균 수익이 커졌고(+4.31% → +6.11%) 평균 손실은 작아졌다(7.18% → 5.02%).
 
 이렇게 되면 TP/SL 세밀 조정의 의미가 줄어든다. 표준 청산에서는 TP 수준이 중요하다 — R:R=1.0 선 위냐 아래냐가 거기서 결정되니까. 부분 청산 구조에서는 어차피 25개 격자 전부 그 선 위에 있다.
 
 핵심 발견: 청산 방식 선택이 TP/SL 값 선택보다 R:R에 훨씬 큰 영향을 줬다. 청산 구조를 표준으로 두고 TP/SL을 최적화하는 건 덜 중요한 변수를 만지는 것이다.
-
-그리고 최대 보유 시간 연장은 효과가 없었다. 기간 제한에 걸리는 포지션이 애초에 없었다 — 모두 트레일로 자연스럽게 청산됐기 때문이다.
 
 바이낸스 USDT-M 선물 50종목 · 6년 과거 데이터 백테스트 · 청산 조합 101개 · TP 5단계 × SL 5단계 × 청산 방식 4가지

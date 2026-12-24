@@ -1,4 +1,4 @@
-[CORRECTION (2026-12-14)] Annual return and Calmar here come from a backtest metric that compounds every trade on full equity regardless of open slots, so fewer trades mechanically means lower Calmar. The per-trade numbers stand; the "static won on Calmar" story does not.
+[CORRECTION (2026-12-14)] Annual return and Calmar here come from a backtest metric that compounds every trade on full equity regardless of open slots, so fewer trades mechanically means lower Calmar. The static per-trade numbers stand; the "static won on Calmar" story does not. The simulator also did not align symbols in calendar time (each symbol's bars were counted from its own first bar), so the BTC regime and the year labels are wrong for symbols listed after February 2020.
 
 I Tried Dynamic Parameters. Static Won.
 
@@ -6,7 +6,7 @@ The idea made intuitive sense: classify the market into low, mid, and high volat
 
 We ran 224 variants across a 6-year period, sweeping entry thresholds and stop sizes independently for each of the three volatility regimes. The data covered 50 symbols, 210,000+ bars, with regime classification applied in real time based on a 250-bar rolling percentile.
 
-The result was mixed in a specific way. Adaptive parameters improved EV per trade in 4 of 7 years — including 2024 (+18.1bp) and 2025 (+10.0bp), the years where static params had underperformed. But they degraded 2022 (−6.2bp) and produced a large miss in early 2026 (−24.5bp).
+The result was mixed in a specific way. Adaptive parameters improved EV per trade in 4 of 7 years — including 2024 (+18.1bp) and 2025 (+10.0bp), the years where static params had underperformed. But they degraded 2022 (−6.2bp) and trailed static by 24.5bp in early 2026.
 
 In portfolio terms:
 
@@ -38,7 +38,7 @@ Static params held a Calmar of 5.8 across all six years without a losing year. T
 
 6년 동안 224개 변형을 돌렸다. 세 변동성 레짐 각각에 대해 진입 임계값과 스탑 크기를 독립적으로 스윕했다. 50종목, 21만+ 바, 250바 롤링 백분위수로 실시간 레짐 분류 적용.
 
-결과는 특정한 방식으로 엇갈렸다. 적응형 파라미터가 7년 중 4개 연도에서 거래당 EV를 개선했다 — 2024년(+18.1bp)과 2025년(+10.0bp) 포함, 정적 파라미터가 저조했던 해들. 하지만 2022년에는 악화(-6.2bp)됐고, 2026년 초에는 큰 폭의 손실(-24.5bp)이 발생했다.
+결과는 특정한 방식으로 엇갈렸다. 적응형 파라미터가 7년 중 4개 연도에서 거래당 EV를 개선했다 — 2024년(+18.1bp)과 2025년(+10.0bp) 포함, 정적 파라미터가 저조했던 해들. 하지만 2022년에는 악화(-6.2bp)됐고, 2026년 초에는 정적 대비 24.5bp 뒤졌다.
 
 포트폴리오 수치로 보면:
 

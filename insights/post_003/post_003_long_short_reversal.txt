@@ -1,4 +1,4 @@
-[RETRACTED (2026-12-14)] the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28). Every EV in the post comes from that filter, and the analysis was never repeated after the fix.
+[RETRACTED (2026-12-14)] the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28). Every EV in the post comes from that filter, and the analysis was never repeated after the fix. Several figures below also differ from the source: 2020-21 short EV was 4.7%, not 2.9% (so long was 1.4x, not 2x); 2024-25 EVs were 2.8% long and 2.7% short; short EV fell in 2022-23; and the universe was 50 symbols.
 
 Long EV Fell 64% in Six Years. The Gap to Short EV Almost Inverted.
 

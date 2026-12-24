@@ -158,6 +158,10 @@ fig.text(0.5, 0.01,
          bbox=dict(boxstyle='round,pad=0.45', facecolor='#21262d', edgecolor='#444c56', alpha=0.85))
 
 out = Path(__file__).parent / "post_002_wr_vs_rr.png"
+# Retracted 2026-12-14: images travel without the note in the .md, so mark the chart too.
+fig.text(0.5, 0.47, 'RETRACTED', ha='center', va='center', rotation=20, fontsize=110,
+         fontweight='bold', color='#f85149', alpha=0.38, zorder=100)
+
 plt.savefig(out, dpi=150, bbox_inches='tight', facecolor=BG_DARK)
 print(f"Saved -> {out}")
 plt.close()

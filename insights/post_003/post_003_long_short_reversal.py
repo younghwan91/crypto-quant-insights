@@ -67,12 +67,12 @@ ax1.fill_between(x, long_ev, short_ev,
 ax1.fill_between(x, long_ev, short_ev,
                  where=(long_ev < short_ev),  alpha=0.18, color=RED,   label='Short advantage')
 
-# value labels — long above, short below, avoid overlap at last points
+# value labels — the higher series above its point, the lower one below
 for i, (l, s) in enumerate(zip(long_ev, short_ev)):
-    ax1.text(i, l + 0.18, f'{l:.2f}%', ha='center', fontsize=8.5, color=GREEN,
-             fontweight='bold', va='bottom')
-    ax1.text(i, s - 0.18, f'{s:.2f}%', ha='center', fontsize=8.5, color=RED,
-             fontweight='bold', va='top')
+    for v, other, color in ((l, s, GREEN), (s, l, RED)):
+        above = v >= other
+        ax1.text(i, v + (0.18 if above else -0.18), f'{v:.2f}%', ha='center', fontsize=8.5,
+                 color=color, fontweight='bold', va='bottom' if above else 'top')
 
 # reversal annotation
 ax1.axvline(4.5, color=ORANGE, ls='--', lw=1.5, alpha=0.6)
@@ -118,17 +118,15 @@ ax3.plot(x, short_wr, color=RED,   lw=2.5, marker='s', markersize=8,
          markerfacecolor=BG_DARK, markeredgewidth=2.5, label='Short WR')
 
 for i, (l, s) in enumerate(zip(long_wr, short_wr)):
-    # long above, short below — at yr5/6 gap narrows so push further apart
-    gap_wr = l - s
-    long_offset = +0.5 if gap_wr > 1.5 else +0.9
-    short_offset = -1.1 if gap_wr > 1.5 else -1.5
-    ax3.text(i, l + long_offset,  f'{l:.1f}', ha='center', fontsize=8, color=GREEN, va='bottom')
-    ax3.text(i, s + short_offset, f'{s:.1f}', ha='center', fontsize=8, color=RED,   va='top')
+    for v, other, color in ((l, s, GREEN), (s, l, RED)):
+        above = v >= other
+        ax3.text(i, v + (0.7 if above else -0.7), f'{v:.1f}', ha='center', fontsize=8,
+                 color=color, va='bottom' if above else 'top')
 
 ax3.set_xticks(x)
 ax3.set_xticklabels(years, fontsize=8.5)
 ax3.set_ylabel('Win Rate (%)', fontsize=9)
-ax3.set_title('Win Rate Convergence:\nLong WR fell, Short WR held steady',
+ax3.set_title('Win Rate Convergence:\nLong WR fell further than Short WR',
               fontsize=11, fontweight='bold', pad=10)
 ax3.legend(fontsize=9, facecolor='#21262d', edgecolor=BG_BORDER)
 ax3.set_ylim(49, 69)
@@ -161,6 +159,10 @@ fig.text(0.5, 0.01,
          bbox=dict(boxstyle='round,pad=0.45', facecolor='#21262d', edgecolor='#444c56', alpha=0.85))
 
 out = Path(__file__).parent / "post_003_long_short_reversal.png"
+# Retracted 2026-12-14: images travel without the note in the .md, so mark the chart too.
+fig.text(0.5, 0.47, 'RETRACTED', ha='center', va='center', rotation=20, fontsize=110,
+         fontweight='bold', color='#f85149', alpha=0.38, zorder=100)
+
 plt.savefig(out, dpi=150, bbox_inches='tight', facecolor=BG_DARK)
 print(f"Saved -> {out}")
 plt.close()
