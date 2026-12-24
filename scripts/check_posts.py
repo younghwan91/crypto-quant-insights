@@ -3,7 +3,8 @@
     python scripts/check_posts.py [repo root]
 
 - every relative inline link and image in the Markdown files points at an existing file
-- every post has .md, .txt, .py and .png, and its .md and .txt open with the audit page's verdict
+- every post has .md, .txt, .py and .png, and its .md and both halves of its .txt open with
+  the audit page's verdict
 - both READMEs show that verdict in the lesson list and in the posts table
 - chart scripts of retracted posts stamp the image, and no chart script plots random numbers
 """
@@ -14,7 +15,7 @@ import re
 import sys
 
 VERDICTS = {
-    # audit page: (.md note, .txt note, README.md, README.ko.md)
+    # audit page: (.md note, .txt note, README.md, README.ko.md and the Korean half of the .txt)
     "Retracted": ("> **Retracted", "[RETRACTED", "Retracted", "철회"),
     "Corrected": ("> **Correction", "[CORRECTION", "Corrected", "정정"),
 }
@@ -51,8 +52,11 @@ def check(root: pathlib.Path) -> list[str]:
             errors += [f"missing {f.relative_to(root)}" for f in files.values() if not f.exists()]
             if md_note not in md.read_text(encoding="utf-8")[:400]:
                 errors.append(f"{md.relative_to(root)}: no '{md_note}' note at the top")
-            if files[".txt"].exists() and not files[".txt"].read_text(encoding="utf-8").startswith(txt_note):
-                errors.append(f"{files['.txt'].relative_to(root)}: does not start with '{txt_note}'")
+            if files[".txt"].exists():
+                english, _, korean = files[".txt"].read_text(encoding="utf-8").partition("\n---\n")
+                if not english.startswith(txt_note) or not korean.lstrip().startswith(f"[{ko}"):
+                    errors.append(f"{files['.txt'].relative_to(root)}: English and Korean halves should "
+                                  f"start with '{txt_note}' and '[{ko}'")
             if (verdicts[num] == "Retracted" and files[".py"].exists()
                     and "'RETRACTED'" not in files[".py"].read_text(encoding="utf-8")):
                 errors.append(f"{files['.py'].relative_to(root)}: chart is not stamped RETRACTED")

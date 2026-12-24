@@ -3,7 +3,8 @@
 > [!WARNING]
 > **Correction (2026-12-14):** The source (r63) computed half-Kelly leverage: 30.7x → 154.6x are already half-Kelly (f* 6.1% → 30.9%). Earlier versions labelled them "Full Kelly", halved them again to 15x / 77x, gave f* as 0.6% and 54.6%, claimed a ~50x jump (it is ~5x, with R:R changing too) and put 770% of equity at risk (it is ~155%); the text and chart are now corrected. The conclusion, that 30x sits well below the Kelly estimate, is unchanged. See the [audit note](../../docs/audit-2026-12.md).
 
-**Chart:** `post_013_kelly_leverage.png`  
+![Chart: Kelly Said 154x. We Run 30x. Here's Why.](post_013_kelly_leverage.png)
+
 **Research base:** Kelly Criterion re-computation after strategy improvement  
 **Data:** 6yr Binance USDT-M · 60 symbols · backtest WR/RR
 

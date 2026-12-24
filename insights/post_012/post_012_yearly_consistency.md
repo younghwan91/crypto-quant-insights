@@ -3,7 +3,8 @@
 > [!WARNING]
 > **Correction (2026-12-14):** The headline is wrong. The r39 filter was PF > 1.0, N > 1,000 and at most one losing year: 68 of 132 configs passed it, and several (including the top-ranked one) had no losing year, not just one. The chart and text now use the source values; earlier versions had hard-coded returns for 2021, 2022, 2024 and 2025 and yearly drawdowns with no source. Calmar here also uses the compounding metric described in post 005's correction. The simulator also did not align symbols in calendar time (each symbol's bars were counted from its own first bar), so "2020" to "2025" are successive 365-day blocks of each symbol's own history, not calendar years. See the [audit note](../../docs/audit-2026-12.md).
 
-**Chart:** `post_012_yearly_consistency.png`  
+![Chart: 132 Configs Tested. Only 1 Was Profitable Every Single Year.](post_012_yearly_consistency.png)
+
 **Research base:** 132 parameter configurations · 6yr yearly screening  
 **Data:** 6yr Binance USDT-M · 50 symbols · 2020-2025 · at most one losing year
 
@@ -21,14 +22,16 @@ The top-ranked configuration, one of several with no losing year:
 
 | Metric | Value |
 |--------|-------|
-| Worst year | 2023: **+50.1%** |
-| Best year | 2020: **+517.9%** |
+| Worst year (unlimited slots) | 2023: **+50.1%** |
+| Best year (unlimited slots) | 2020: **+517.9%** |
 | Full-period max DD | 32.4% (10 slots) |
 | 6yr Calmar | **5.8** (10 slots) |
 
 ---
 
 ## Why 2022 and 2023 Are the Key Filters
+
+The blocks are not calendar years (see the note), so these events do not map cleanly onto them.
 
 **2022**: Luna + FTX — sharp drawdowns testing risk controls  
 **2023**: Low-momentum environment — edge had to survive without bull market tailwind

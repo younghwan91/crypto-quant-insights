@@ -3,7 +3,8 @@
 > [!WARNING]
 > **Retracted (2026-12-14):** the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28). Every EV in the post comes from that filter, and the analysis was never repeated after the fix. See the [audit note](../../docs/audit-2026-12.md).
 
-**Chart:** `post_003_long_short_reversal.png`
+![Chart: The Long Bias That Stopped Working](post_003_long_short_reversal.png)
+
 **Research base:** direction asymmetry analysis · commit `614a449` · 2026-02-21
 **Data:** 6yr Binance USDT-M · 50 symbols · 17,165 trades (L: 8,452 / S: 8,713)
 

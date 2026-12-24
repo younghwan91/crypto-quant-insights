@@ -3,8 +3,10 @@
 > [!WARNING]
 > **Correction (2026-12-14):** Calmar and annual return here come from a backtest metric that compounds every trade on full equity regardless of how many slots are open, so Calmar rises with trade count by construction. "Calmar peaks at 10 slots" is an artifact of that metric, not a validated finding. The simulator also did not align symbols in calendar time (each symbol's bars were counted from its own first bar), so which trades competed for the same slots is not reliable. See the [audit note](../../docs/audit-2026-12.md).
 
+![Chart: The Slot Count Sweet Spot](post_005_slot_count_sweet_spot.png)
+
 **Source:** r39 · commit `d70cd2f` · 2026-03-02  
-**Script:** `research/active/r31_r40/r39_scaling_yearly.py`
+**Script (quantbox):** `research/active/r31_r40/r39_scaling_yearly.py`
 
 ## Key Data
 
@@ -20,7 +22,7 @@
 
 ## Key Findings
 - Calmar peaks at 10 slots; 12+ causes DD increase without proportional Calmar gain
-- TPD saturates: 0.45 (1 slot) → 1.03 (10 slots) → 1.04 (15 slots)
+- Trades per day (TPD) saturate: 0.45 (1 slot) → 1.03 (10 slots) → 1.04 (15 slots)
 - Aggression score (AnnRet × Calmar) peaks at 10 slots (1,086)
 
 ## Chart
