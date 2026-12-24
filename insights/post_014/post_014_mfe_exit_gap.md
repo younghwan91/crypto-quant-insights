@@ -3,7 +3,8 @@
 > [!WARNING]
 > **Correction (2026-12-14):** Earlier versions quoted 14.7%, 31 bp, 4.1% / $123 and PF 1.41 aggregates that are not in the source research (r65) and showed a synthetic gap histogram; both are removed. What r65 measured: re-simulating the momentum sleeve (4,343 trades, 62% trail exits) with bar-close trail exits took PF from 1.975 to 1.025. The single-trade +$125 / −$33 example stands. See the [audit note](../../docs/audit-2026-12.md).
 
-**Chart:** `post_014_mfe_exit_gap.png`  
+![Chart: Backtest Said +$125. Live Delivered -$33. Same Signal, Same Bar.](post_014_mfe_exit_gap.png)
+
 **Research base:** Trail exit execution gap analysis · momentum sleeve, 4,343 trades  
 **Data:** 6yr Binance USDT-M · 60 symbols · intrabar vs bar-close execution model
 

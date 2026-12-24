@@ -16,7 +16,7 @@ The numbers from 6 years of Binance USDT-M data:
 
 The leverage paths deliver slightly more raw return. The multi-position paths deliver nearly the same return with meaningfully lower drawdown — and better risk-adjusted returns (Calmar) in the 5-unit comparison.
 
-The mechanism is correlation. Measured across the 50-symbol universe, concurrent trade PnL correlation was 0.051 — nearly zero. Each additional position is largely an independent bet. The portfolio drawdown reflects that independence.
+The explanation we gave was correlation: across the 50-symbol universe, the measured PnL correlation between concurrent trades was 0.051.
 
 Leverage doesn't get this benefit. When a leveraged position goes wrong, the full capital exposure moves against you at once. There's no averaging effect.
 
@@ -24,7 +24,7 @@ There's also a compounding effect in the other direction: at 1 slot × 5x levera
 
 The crossover isn't surprising in theory — portfolio diversification is well understood. What's worth checking in practice is whether your specific signals actually are uncorrelated in live markets, especially during volatile periods when correlations tend to spike.
 
-In this data, they were. Concurrent trade PnL ρ = 0.051. That's why the multi-position path held up.
+This backtest cannot answer that: its ρ = 0.051 was measured on trades that were not aligned in calendar time.
 
 50 USDT-M perpetuals · 6yr historical Binance data (backtest) · 5 configurations · leverage 1–5× vs slots 1–5
 
@@ -48,12 +48,12 @@ In this data, they were. Concurrent trade PnL ρ = 0.051. That's why the multi-p
 
 레버리지 경로가 절대 수익률은 약간 더 높다. 하지만 멀티 슬롯 경로가 비슷한 수익을 내면서 낙폭은 훨씬 낮았다. Calmar 기준으로도 5슬롯이 앞섰다.
 
-이유는 상관관계에 있다. 50종목 유니버스에서 동시 진행 거래 간 PnL 상관계수는 0.051 — 거의 무상관이었다. 슬롯 하나가 터져도 나머지가 버텨준다.
+당시에는 상관관계로 설명했다. 50종목 유니버스에서 잰 동시 진행 거래 간 PnL 상관계수는 0.051이었다.
 
 레버리지는 이 혜택이 없다. 포지션 하나가 잘못되면 전체 자본이 한꺼번에 맞는다.
 
 1슬롯 × 5배 레버리지 경로는 6년 중 최대 낙폭이 99.8%에 달했다. 한 번의 연속 손실 구간이 복리 기반을 거의 초기화한다. 5슬롯 경로는 그런 구간이 없었다.
 
-물론 이게 통하려면 신호들이 실제로 독립적이어야 한다. 시장이 무너질 때는 상관관계가 급등하는 경우가 많으니까. 이 데이터에서는 ρ=0.051이었다. 그래서 멀티 슬롯이 버텼다.
+물론 이게 통하려면 신호들이 실제로 독립적이어야 한다. 시장이 무너질 때는 상관관계가 급등하는 경우가 많으니까. 이 백테스트로는 답할 수 없다. ρ=0.051은 날짜가 맞지 않는 거래끼리 잰 값이다.
 
 바이낸스 USDT-M 선물 50종목 · 6년 과거 데이터 백테스트 · 레버리지 1~5배 vs 슬롯 1~5개 비교

@@ -3,7 +3,8 @@
 > [!WARNING]
 > **Correction (2026-12-14):** The chart now uses the real r59 rows; earlier versions interpolated variants B–F (range and 0-of-7 result unchanged). The 7 candidates were picked from a full-period sweep and re-scored on a calendar split, so the OOS years were not unseen. Trailing exits were simulated on bars, so all PFs are upper bounds. See the [audit note](../../docs/audit-2026-12.md).
 
-**Chart:** `post_011_is_oos_divergence.png`  
+![Chart: Your IS PF Was 2.16. Your OOS PF Was 1.38.](post_011_is_oos_divergence.png)
+
 **Research base:** IS/OOS validation · 7 parameter variants · 60 USDT-M perpetuals  
 **Data:** 6yr Binance USDT-M · IS: 2020-2022 (2.9yr) / OOS: 2023-2025 (3.1yr) · strict temporal split
 
@@ -30,13 +31,13 @@ The 2020–2022 IS window included COVID recovery, a sustained bull market, the 
 
 The 2023–2025 OOS window is market normalization: shorter trends, momentum competing with mean-reversion, no structural bull market tailwind.
 
-A model calibrated on 2020–2022 is partially calibrated on extraordinary conditions. Its IS PF contains that windfall. The OOS PF doesn't.
+An IS PF measured on 2020–2022 reflects extraordinary conditions and contains that windfall. The OOS PF doesn't.
 
 ---
 
 ## Practical Implication
 
-OOS PF of 1.38 over 3.1 years of real data (2023–2025) is a meaningful result. The implication is not that the strategy failed — it's that presenting the IS number as the expected live number requires a disclosure: **it spans the most favorable directional period in crypto history.**
+OOS PF of 1.38 over 2023–2025 is an upper bound, on years that were not unseen during selection. The point is that presenting the IS number as the expected live number requires a disclosure: **it spans the most favorable directional period in crypto history.**
 
 **Structural check:** If your IS period includes 2021, decompose how much of your total IS return came from that single year. If it exceeds 40%, your IS number is partially a 2021 proxy.
 

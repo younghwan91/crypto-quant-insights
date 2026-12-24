@@ -3,8 +3,10 @@
 > [!WARNING]
 > **Correction (2026-12-14):** This used the same R12 harness as the Calmar-1,004 baseline, and the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28). The absolute Calmar and PnL values are inflated; whether the relative ranking of trailing variants survives the fix was not rechecked. Exits were also simulated on bars, which overstates trailing-stop fills. See the [audit note](../../docs/audit-2026-12.md).
 
+![Chart: Your Trailing Stop Is Probably Already Good Enough](post_006_trailing_stop_already_good.png)
+
 **Source:** r12 · commit `0b7936d` · 2026-02-21  
-**Script:** `scripts/alpha_search_r12.py`
+**Script (quantbox):** `research/active/r12_r20/r12_alpha_search.py`
 
 ## Key Data
 

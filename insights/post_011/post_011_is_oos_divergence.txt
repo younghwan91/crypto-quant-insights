@@ -13,9 +13,9 @@ Every single variant failed the OOS/IS ratio threshold of 0.85. The range was 0.
 
 The mechanism is specific to this dataset. The 2020-2022 window included the COVID crash recovery, a sustained bull market, the China mining ban, Luna, and FTX — a full boom-and-bust cycle that generated exceptional directional edge for momentum-based signals. The 2023-2025 window is a market normalization period: sustained trends are shorter, mean-reversion competes with momentum, and the structural tailwinds from 2021 are absent.
 
-A model calibrated on 2020-2022 is partially calibrated on extraordinary conditions. Its IS PF contains that windfall. The OOS PF doesn't.
+An IS PF measured on 2020-2022 reflects extraordinary conditions and contains that windfall. The OOS PF doesn't.
 
-The practical implication is not that OOS PF 1.38 is bad — it isn't. A consistent 1.38 over 3.1 years of real data, including period 2023-2025, is a meaningful result. The implication is that presenting the IS number as the expected live number requires a disclosure: it spans the most favorable directional period in crypto history.
+OOS PF 1.38 over 2023-2025 is an upper bound, on years that were not unseen during selection. The practical implication is that presenting the IS number as the expected live number requires a disclosure: it spans the most favorable directional period in crypto history.
 
 One structural check worth adding: if your IS period includes 2021, decompose how much of your total IS return came from that single year. If it exceeds 40%, your IS is partially a 2021 proxy.
 
@@ -41,7 +41,7 @@ OOS/IS 비율 기준 0.85를 통과한 변형은 단 하나도 없었다. 범위
 
 이유는 이 데이터셋에 특정된다. 2020~2022는 COVID 회복, 강세장, 중국 채굴 금지, 루나, FTX를 전부 포함한 완전한 붐-버스트 사이클이었다. 모멘텀 기반 신호에 탁월한 방향성 엣지가 있던 시기. 2023~2025는 시장 정상화 구간이다. 추세는 짧아지고, 모멘텀과 평균회귀가 경쟁하며, 2021년의 구조적 순풍은 없다.
 
-2020~2022에 최적화된 모델은 부분적으로 특별한 시기에 맞춰진 것이다. IS PF에는 그 기간의 이익이 포함돼 있다. OOS PF에는 없다.
+2020~2022에서 잰 IS PF는 특별한 시기를 반영하고, 그 기간의 이익이 포함돼 있다. OOS PF에는 없다.
 
 IS PF를 라이브 기대치로 쓸 때 필요한 주석이 있다: 이 숫자는 크립토 역사상 가장 방향성이 유리했던 기간을 포함한다.
 
