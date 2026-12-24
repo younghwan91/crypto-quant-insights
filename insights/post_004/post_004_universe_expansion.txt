@@ -1,4 +1,4 @@
-[RETRACTED (2026-12-14)] the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28). The 40- and 50-symbol rows are also not in the source research. The analysis was never repeated after the fix. The run covered 3 years, not 6, and in the source max drawdown was 13.7% at 40 symbols, so "drawdown barely moved" is wrong.
+[RETRACTED (2026-12-14)] the backtest behind it used a 4h trend filter that read the final close of the 4h bar that was still forming (lookahead; fixed in quantbox on 2026-02-28). Apart from total return, the 40- and 50-symbol figures also do not match the source research. The analysis was never repeated after the fix. The run covered 3 years, not 6, and in the source max drawdown was 13.7% at 40 symbols, so "drawdown barely moved" is wrong.
 
 Adding 30 Symbols Doubled the Return. Drawdown Moved 0.3pp.
 

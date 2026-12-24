@@ -12,7 +12,7 @@ Gap: $158.
 
 The mechanism is exact: the backtest assumes exit at the trailing stop trigger price. The live system checks the trailing stop at bar close, then places a market order at the next available price. Within that intraday bar, price moved from +4.37% to -1.1%. The bar's close was -1.1%. The market order filled there.
 
-Both systems detected the same threshold breach. The backtest model assumed intrabar execution. The live system executed at bar close. In a normal bar, that difference is small — the close is near the high, and the gap is a few basis points. In a spike-and-reverse bar, the gap reaches $158 per slot.
+Both systems detected the same threshold breach. The backtest model assumed intrabar execution. The live system executed at bar close. In this spike-and-reverse bar, the gap was $158 per slot.
 
 We measured this across 6 years on the momentum sleeve: 4,343 trades, 62% of them closed by the trailing stop.
 
@@ -40,7 +40,7 @@ This isn't a bug in either system. It's a modeling assumption that's correct for
 
 메커니즘은 단순하다. 백테스트는 트레일링 스탑 트리거 가격에서 청산한다고 가정한다. 라이브 시스템은 봉 클로즈에서 트레일 조건을 확인하고, 그다음 시장가 주문을 낸다. 그 인트라데이 봉 안에서 가격이 +4.37%에서 -1.1%로 움직였다. 봉 종가가 -1.1%였다. 시장가 주문이 거기에 체결됐다.
 
-두 시스템 모두 같은 임계값 터치를 감지했다. 백테스트는 봉 내 실행을 가정했고, 라이브는 봉 클로즈에서 실행했다. 정상적인 봉에서는 그 차이가 작다 — 종가가 고가에 가깝고 갭은 몇 bp다. 급등 후 급락 봉에서는 슬롯당 $158가 된다.
+두 시스템 모두 같은 임계값 터치를 감지했다. 백테스트는 봉 내 실행을 가정했고, 라이브는 봉 클로즈에서 실행했다. 급등 후 급락한 이 봉에서 갭은 슬롯당 $158였다.
 
 6년치 모멘텀 전략 거래 4,343건으로 측정했다. 이 중 62%가 트레일링 스탑으로 청산됐다.
 

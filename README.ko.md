@@ -7,7 +7,7 @@
 
 # crypto-quant-insights
 
-**바이낸스 USDT-M 선물 시스템을 검증하며 얻은 14가지 차트 기반 교훈입니다. 2026년 12월 감사에서 4편을 철회했고 나머지 대부분에 정정을 붙였습니다.**
+**바이낸스 USDT-M 선물 시스템을 검증하며 얻은 14가지 차트 기반 교훈입니다. 2026년 12월 감사에서 4편을 철회했고 나머지 10편에 정정을 붙였습니다.**
 
 오픈소스 시스템 [quantbox](https://github.com/younghwan91/quantbox)에서 측정한 검증 방법론과 분석 기록이며, 투자 실적이나 투자 조언이 아닙니다.
 
@@ -22,7 +22,7 @@
 <p align="center"><sub>전체 기간 탐색에서 고른 7개 후보를 연도로 나눠 다시 채점한 결과, 후반부에 IS 수익 팩터의 85%를 유지한 후보는 없었습니다 (포스트 011).</sub></p>
 
 > [!IMPORTANT]
-> **2026년 12월 감사.** 연구 기록과 다시 대조한 결과, 001–004는 4h 룩어헤드 버그에 기반해 철회했고, 005·007·008·012는 거래 수가 많을수록 유리해지는 수익 지표에 기반했으며, 일부 글에는 원문에 없는 숫자가 있었습니다. 각 글 맨 위에 철회 또는 정정 안내를 달았습니다. 자세한 내용은 [docs/audit-2026-12.md](docs/audit-2026-12.md)를 참고하세요.
+> **2026년 12월 감사.** 연구 기록과 다시 대조한 결과, 001–004는 4h 룩어헤드 버그에 기반해 철회했고, 005·007·008·012는 거래 수가 많을수록 유리해지는 수익 지표에 기반했습니다. 005·007·008·009·012는 심볼 간 날짜가 맞지 않은 시뮬레이션을 썼고, 일부 글에는 원문에 없는 숫자가 있었습니다. 각 글 맨 위에 철회 또는 정정 안내를 달았습니다. 자세한 내용은 [docs/audit-2026-12.md](docs/audit-2026-12.md)를 참고하세요.
 
 ## 14가지 교훈
 
@@ -30,7 +30,7 @@
 - **02** · ~~균형 잡힌 손익비는 손익분기 대비 21–22pp 마진을 유지했고, 승률 68.5%는 6pp뿐이었습니다~~ **철회** → [#002](insights/post_002/post_002_wr_vs_rr.md)
 - **03** · ~~롱-숏 우위가 매년 줄어 음수로 역전됐습니다 (+1.84pp → −0.24pp)~~ **철회** → [#003](insights/post_003/post_003_long_short_reversal.md)
 - **04** · ~~종목을 20 → 50개로 늘리자 MaxDD는 유지되면서 Sharpe가 올랐고, 개선의 대부분은 20 → 30개 구간에서 나왔습니다~~ **철회** → [#004](insights/post_004/post_004_universe_expansion.md)
-- **05** · Calmar는 동시 슬롯 10개에서 정점이며, 더 늘리면 낙폭만 커집니다 *(정정)* → [#005](insights/post_005/post_005_slot_count_sweet_spot.md)
+- **05** · Calmar는 동시 슬롯 10개에서 정점이었지만, 지표가 만든 착시였습니다 *(정정)* → [#005](insights/post_005/post_005_slot_count_sweet_spot.md)
 - **06** · 트레일링 스탑 24개 변형 중 최고는 칼마를 1.8% 올렸고, 느슨한 쪽은 최대 11% 낮췄습니다 *(정정)* → [#006](insights/post_006/post_006_trailing_stop_already_good.md)
 - **07** · 레짐 적응형 파라미터는 거래를 28% 줄이고 Calmar를 5.8 → 3.1로 낮춰 정적 설정이 앞섰습니다 *(정정)* → [#007](insights/post_007/post_007_dynamic_params_failed.md)
 - **08** · 5슬롯×1x와 1슬롯×5x는 수익이 비슷했지만 MaxDD는 72.9% vs 99.8%로 갈렸습니다 *(정정)* → [#008](insights/post_008/post_008_leverage_vs_slots.md)
@@ -61,10 +61,10 @@ uv run --with matplotlib --with numpy python insights/post_011/post_011_is_oos_d
 | <a href="insights/post_002/post_002_wr_vs_rr.md"><img src="insights/post_002/post_002_wr_vs_rr.png" width="160" alt="포스트 002 차트"></a> | **002 · [승률 70% vs 손익비 2:1 — 실제로 살아남는 것은?](insights/post_002/post_002_wr_vs_rr.md)**<br>위험 대비 보상 비율 | **철회.** 68.5% 승률 기준선은 손익분기점 대비 여유가 6pp뿐이었지만, 균형 잡힌 손익비(1.16–1.22)는 상승·횡보·하락장 모두에서 21–22pp의 마진을 유지했습니다. |
 | <a href="insights/post_003/post_003_long_short_reversal.md"><img src="insights/post_003/post_003_long_short_reversal.png" width="160" alt="포스트 003 차트"></a> | **003 · [더 이상 통하지 않는 롱 편향](insights/post_003/post_003_long_short_reversal.md)**<br>방향성 우위 | **철회.** 17,165건의 거래에 걸쳐 롱-숏 기댓값(EV) 격차가 매년 축소되어 +1.84pp(2020-21) → −0.24pp(2025-26)로 역전됐습니다. |
 | <a href="insights/post_004/post_004_universe_expansion.md"><img src="insights/post_004/post_004_universe_expansion.png" width="160" alt="포스트 004 차트"></a> | **004 · [종목 수가 늘어나면 알파도 커질까요?](insights/post_004/post_004_universe_expansion.md)**<br>유니버스 선정 | **철회.** 심볼을 20개 → 50개로 늘리자 MaxDD는 거의 유지(단계당 +0.1pp)되면서 샤프 지수와 거래당 평균 PnL이 상승했으며, 개선의 대부분은 20 → 30개 구간에서 나왔습니다. |
-| <a href="insights/post_005/post_005_slot_count_sweet_spot.md"><img src="insights/post_005/post_005_slot_count_sweet_spot.png" width="160" alt="포스트 005 차트"></a> | **005 · [동시 보유 슬롯 수의 스위트 스팟](insights/post_005/post_005_slot_count_sweet_spot.md)**<br>포지션 사이징 | **정정.** 칼마(Calmar) 비율은 동시 슬롯 10개에서 정점을 찍습니다. 12개 이상은 칼마 개선 없이 낙폭만 키우고 일일 거래 횟수도 10개 이후 포화됩니다. |
+| <a href="insights/post_005/post_005_slot_count_sweet_spot.md"><img src="insights/post_005/post_005_slot_count_sweet_spot.png" width="160" alt="포스트 005 차트"></a> | **005 · [동시 보유 슬롯 수의 스위트 스팟](insights/post_005/post_005_slot_count_sweet_spot.md)**<br>포지션 사이징 | **정정.** 칼마(Calmar) 비율은 동시 슬롯 10개에서 정점이었지만, 거래 수가 많을수록 유리해지는 지표가 만든 결과입니다. 일일 거래 횟수는 10개 이후 포화됩니다. |
 | <a href="insights/post_006/post_006_trailing_stop_already_good.md"><img src="insights/post_006/post_006_trailing_stop_already_good.png" width="160" alt="포스트 006 차트"></a> | **006 · [현재 트레일링 스톱만으로도 이미 충분할 수 있습니다](insights/post_006/post_006_trailing_stop_already_good.md)**<br>청산 메커니즘 | **정정.** 24가지 트레일링 변형 실험에서 계단식 상향, 최대 보유 기간, VWMA 하한선은 효과가 없었고(러너는 평균 6.9봉 내 청산), 더 타이트한 ATR 트레일은 칼마를 1.8% 올린 반면 느슨한 트레일은 최대 11% 낮췄습니다. |
 | <a href="insights/post_007/post_007_dynamic_params_failed.md"><img src="insights/post_007/post_007_dynamic_params_failed.png" width="160" alt="포스트 007 차트"></a> | **007 · [동적 파라미터를 시도해 봤습니다. 승자는 정적 파라미터였습니다.](insights/post_007/post_007_dynamic_params_failed.md)**<br>파라미터 강건성 | **정정.** 국면 적응형 파라미터는 PF를 0.03 소폭 올렸지만 거래 횟수를 28% 줄이고 칼마를 5.8 → 3.1로 떨어뜨려 최종 채택하지 않았습니다. |
-| <a href="insights/post_008/post_008_leverage_vs_slots.md"><img src="insights/post_008/post_008_leverage_vs_slots.png" width="160" alt="포스트 008 차트"></a> | **008 · [레버리지 확대 vs 포지션 분산?](insights/post_008/post_008_leverage_vs_slots.md)**<br>리스크 스케일링 | **정정.** 5슬롯 × 1배와 1슬롯 × 5배는 수익률은 비슷하지만 MaxDD는 72.9% vs 99.8%로 갈립니다. 원인은 거래 간 PnL 상관계수 ρ = 0.051입니다. |
+| <a href="insights/post_008/post_008_leverage_vs_slots.md"><img src="insights/post_008/post_008_leverage_vs_slots.png" width="160" alt="포스트 008 차트"></a> | **008 · [레버리지 확대 vs 포지션 분산?](insights/post_008/post_008_leverage_vs_slots.md)**<br>리스크 스케일링 | **정정.** 5슬롯 × 1배와 1슬롯 × 5배는 수익률은 비슷하지만 MaxDD는 72.9% vs 99.8%로 갈립니다. 5슬롯은 총 노출이 최대 5배라서 같은 레버리지끼리의 비교는 아닙니다. |
 | <a href="insights/post_009/post_009_monte_carlo_humility.md"><img src="insights/post_009/post_009_monte_carlo_humility.png" width="160" alt="포스트 009 차트"></a> | **009 · [몬테카를로가 가르쳐준 겸손함](insights/post_009/post_009_monte_carlo_humility.md)**<br>낙폭 추정 | **정정.** 10,000회 부트스트랩 경로 중 99.1%가 수익으로 끝났지만 MaxDD 중앙값도 73.6%에 달했고, 평균 수익은 중앙값의 12배였습니다. |
 | <a href="insights/post_010/post_010_exit_mode_beats_tpsl.md"><img src="insights/post_010/post_010_exit_mode_beats_tpsl.png" width="160" alt="포스트 010 차트"></a> | **010 · [미처 최적화하지 않는 청산 방식](insights/post_010/post_010_exit_mode_beats_tpsl.md)**<br>청산 전략 | **정정.** 고정 TP/SL은 25개 그리드 중 10개만 손익비 ≥ 1을 달성한 반면, 분할 익절 + 트레일은 25개 전부가 달성했습니다. PF는 101개 변형 전체에서 1.23–1.35로 거의 움직이지 않았고, 분할 익절의 손익비는 나머지와 직접 비교할 수 없습니다. |
 | <a href="insights/post_011/post_011_is_oos_divergence.md"><img src="insights/post_011/post_011_hero.png" width="160" alt="포스트 011 차트"></a> | **011 · [IS PF는 2.16이었지만, OOS PF는 1.38이었습니다](insights/post_011/post_011_is_oos_divergence.md)**<br>워크포워드 현실성 | **정정.** 엄격한 시계열 분할 7개 변형 검증에서 OOS/IS 비율은 0.45–0.64였으며, 0.85 기준을 넘은 변형은 7개 중 0개였습니다. |

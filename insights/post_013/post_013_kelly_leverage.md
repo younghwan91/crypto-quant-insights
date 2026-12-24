@@ -57,7 +57,7 @@ When parameters improve:
 
 ## MA Cluster Note
 
-MA strategy: WR=36.7%, RR=2.21, Kelly=20.1x → adopted 21x (close to Kelly, risk-parity aligned with VR)
+MA strategy: WR=36.7%, RR=2.21, Kelly=20.1x → adopted 21x (close to half-Kelly)
 
 ---
 

@@ -1,11 +1,11 @@
 # Quant Insight #012 — 132 Configs Tested. Only 1 Was Profitable Every Single Year.
 
 > [!WARNING]
-> **Correction (2026-12-14):** The headline is wrong. The r39 filter was PF > 1.0, N > 1,000 and at most one losing year: 68 of 132 configs passed it, and several (including the top-ranked one) had no losing year, not just one. The chart and text now use the source values; earlier versions had hard-coded returns for 2021, 2022, 2024 and 2025 and yearly drawdowns with no source. Calmar here also uses the compounding metric described in post 005's correction. See the [audit note](../../docs/audit-2026-12.md).
+> **Correction (2026-12-14):** The headline is wrong. The r39 filter was PF > 1.0, N > 1,000 and at most one losing year: 68 of 132 configs passed it, and several (including the top-ranked one) had no losing year, not just one. The chart and text now use the source values; earlier versions had hard-coded returns for 2021, 2022, 2024 and 2025 and yearly drawdowns with no source. Calmar here also uses the compounding metric described in post 005's correction. The simulator also did not align symbols in calendar time (each symbol's bars were counted from its own first bar), so "2020" to "2025" are successive 365-day blocks of each symbol's own history, not calendar years. See the [audit note](../../docs/audit-2026-12.md).
 
 **Chart:** `post_012_yearly_consistency.png`  
 **Research base:** 132 parameter configurations · 6yr yearly screening  
-**Data:** 6yr Binance USDT-M · 60 symbols · 2020-2025 · at most one losing year
+**Data:** 6yr Binance USDT-M · 50 symbols · 2020-2025 · at most one losing year
 
 ---
 
@@ -52,4 +52,4 @@ See `post_012_yearly_consistency.txt`
 
 ---
 
-*60 USDT-M perpetuals · 6yr historical Binance data (backtest) · 132 configurations · at most one losing year · 2020-2025*
+*50 USDT-M perpetuals · 6yr historical Binance data (backtest) · 132 configurations · at most one losing year · 2020-2025*

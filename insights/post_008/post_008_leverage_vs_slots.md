@@ -1,7 +1,7 @@
 # Post 008 — More Leverage or More Positions?
 
 > [!WARNING]
-> **Correction (2026-12-14):** The "same leverage, more positions" framing is wrong: each slot was sized at 100% of equity, so 5 slots meant up to 5x gross exposure. Returns also compound every trade on full equity. The MaxDD contrast is real in the backtest but is not an equal-leverage comparison. See the [audit note](../../docs/audit-2026-12.md).
+> **Correction (2026-12-14):** The "same leverage, more positions" framing is wrong: each slot was sized at 100% of equity, so 5 slots meant up to 5x gross exposure. Returns also compound every trade on full equity. The MaxDD contrast is real in the backtest but is not an equal-leverage comparison. The simulator also did not align symbols in calendar time (each symbol's bars were counted from its own first bar), so ρ = 0.051 was measured between trades that did not really overlap and does not explain the MaxDD gap. See the [audit note](../../docs/audit-2026-12.md).
 
 ## Research Source
 `docs/backtest_results/202603/20260302_9d01aa4_scaling_r38.md` (Part 5: leverage vs slot diversification)
@@ -16,7 +16,7 @@
 | 1slot × 3x  | +170.1% | 97.2%  | 1.8 |
 | 1slot × 5x  | +168.8% | 99.8%  | 1.7 |
 
-Cross-trade PnL correlation ρ = 0.051 → near-zero, which is why diversification works.
+Cross-trade PnL correlation ρ = 0.051 → near-zero, which the post took as the reason diversification works.
 
 ## Core Insight
 5slot×1x and 1slot×5x both deliver ~140-170% annual return. But 5slot achieves this with 72.9% DD vs 99.8% for 1slot×5x. Diversification dominates concentrated leverage.

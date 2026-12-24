@@ -10,7 +10,7 @@ Then the strategy improved. Win rate rose to 62.9%. R:R fell to 1.16 (tighter pr
 
 Kelly at 154x means the math says running 5x more leverage than we currently do would still be inside the optimal zone. That number is almost certainly wrong in practice. The Kelly formula assumes exact and stable parameters, no execution slippage beyond what's modeled, and a stationary win rate. None of those hold perfectly in live markets.
 
-The win rate improvement came from two specific changes: a pullback entry filter added in research round 55, and a parameter relaxation in signal threshold. Both improved signal selectivity — fewer trades, higher quality. When filters improve, Kelly responds nonlinearly because the WR term is inside a subtraction. Going from 25.9% to 62.9% WR multiplied half-Kelly by roughly 5x even though R:R fell from 3.75 to 1.16.
+The Kelly audit attributed the win rate improvement to two changes: a pullback entry filter added in research round 55, and a relaxed signal threshold. The rounds that tested them measured a slightly lower portfolio win rate for each, so that attribution is not settled. Kelly responds nonlinearly to win rate because the WR term is inside a subtraction. Going from 25.9% to 62.9% WR multiplied half-Kelly by roughly 5x even though R:R fell from 3.75 to 1.16.
 
 At 30x with a 1% stop-loss, the per-trade capital at risk is 3% of total equity per position. With 10 positions fully open, that's 30% at risk simultaneously — before considering correlation between positions during stress periods. That constraint is where the Kelly calculation breaks down: it's computed per-trade, not portfolio-level.
 
@@ -36,7 +36,7 @@ The appropriate response to improving parameters isn't to re-lever to the new Ke
 
 켈리 154배는 수학적으로 지금보다 레버를 5배 높여도 최적 구간 안이라고 한다. 실제로는 거의 확실히 틀린 숫자다. 켈리 공식은 파라미터가 정확하고 안정적이며, 슬리피지가 모델 이상이 아니고, WR이 고정된다고 가정한다. 라이브 시장에서 이 중 어느 것도 완벽하게 성립하지 않는다.
 
-WR 상승의 원인은 두 가지였다. 하나는 눌림목 진입 필터 도입으로 고품질 신호만 선별하게 된 것, 다른 하나는 신호 임계값 파라미터 조정이다. 필터가 좋아지면 켈리가 비선형으로 반응한다. WR이 뺄셈 항 안에 있기 때문이다. R:R이 3.75에서 1.16으로 내려갔는데도 WR 25.9% → 62.9%는 하프 켈리를 약 5배로 키웠다.
+켈리 점검에서는 WR 상승의 원인을 두 가지로 봤다. 눌림목 진입 필터 도입과 신호 임계값 완화다. 다만 각각을 시험한 라운드에서는 포트폴리오 WR이 오히려 조금 낮아져, 원인은 확정되지 않았다. 켈리는 WR에 비선형으로 반응한다. WR이 뺄셈 항 안에 있기 때문이다. R:R이 3.75에서 1.16으로 내려갔는데도 WR 25.9% → 62.9%는 하프 켈리를 약 5배로 키웠다.
 
 30배 레버리지에 손절 1%면, 포지션당 리스크는 총 자산의 3%다. 10개 포지션이 전부 열리면 동시에 30%가 걸려 있다 — 스트레스 구간에서 포지션 간 상관이 올라가는 것은 아직 반영하지 않고. 켈리 계산이 무너지는 지점이 바로 여기다. 거래별로 계산하고 포트폴리오 레벨을 무시한다.
 

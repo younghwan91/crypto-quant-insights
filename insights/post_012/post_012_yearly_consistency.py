@@ -2,7 +2,7 @@
 Quant Insight #012 — 132 configurations screened year by year
 ==============================================================================================
 Research base: r39 yearly breakdown (2026-03-02)
-Data: 60 USDT-M perpetuals, 6yr, 132 configurations screened
+Data: 50 USDT-M perpetuals, 6yr, 132 configurations screened
 Top-ranked config: zero losing years, worst year 2023 +50.1%; 68 of 132 passed the filter
 """
 from pathlib import Path
@@ -120,7 +120,7 @@ fig.text(0.50, 0.88,
          ha='center', fontsize=10, color=TEXT_SUB)
 
 fig.text(0.50, 0.04,
-         '60 USDT-M perpetuals  ·  6yr historical Binance data (backtest)  ·  '
+         '50 USDT-M perpetuals  ·  6yr historical Binance data (backtest)  ·  '
          '132 configurations  ·  2020–2025',
          ha='center', fontsize=9, color=TEXT_SUB, style='italic')
 
